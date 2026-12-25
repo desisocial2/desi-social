@@ -1,0 +1,354 @@
+import com.sun.net.httpserver.Headers;
+import com.sun.net.httpserver.HttpExchange;
+import com.sun.net.httpserver.HttpServer;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.net.InetSocketAddress;
+import java.nio.charset.StandardCharsets;
+import java.time.Instant;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+public class ChesbookFeedServer {
+
+    private static final Map<Integer, Post> POSTS = new ConcurrentHashMap<>();
+    private static final AtomicInteger POST_ID_SEQ = new AtomicInteger(1);
+
+    public static void main(String[] args) throws IOException {
+        seedData();
+
+        int port = 8080;
+        HttpServer server = HttpServer.create(new InetSocketAddress(port), 0);
+
+        server.createContext("/", ChesbookFeedServer::handleRoot);
+        server.createContext("/api/posts", ChesbookFeedServer::handlePosts);
+
+        server.setExecutor(null);
+        server.start();
+        System.out.println("CHESBOOK server running at http://localhost:" + port);
+    }
+
+    private static void seedData() {
+        Post p1 = new Post(POST_ID_SEQ.getAndIncrement(), "Aarav Sharma", "feeling excited",
+                "Welcome to CHESBOOK! Shipped the new Java HTTP feed API today—zero dependencies and ready to wire up.");
+        p1.likes = 12;
+        p1.comments.add(new Comment("Priya Nair", "Clean and fast!"));
+
+        Post p2 = new Post(POST_ID_SEQ.getAndIncrement(), "Maya Chen", "feeling inspired",
+                "Weekend UI refactor on CHESBOOK: keeping cards crisp, accessible, and responsive across desktop and mobile.");
+        p2.likes = 24;
+
+        POSTS.put(p1.id, p1);
+        POSTS.put(p2.id, p2);
+    }
+
+    private static void handleRoot(HttpExchange exchange) throws IOException {
+        if (!"GET".equalsIgnoreCase(exchange.getRequestMethod())) {
+            sendText(exchange, 405, "Method Not Allowed");
+            return;
+        }
+        byte[] body = HTML_PAGE.getBytes(StandardCharsets.UTF_8);
+        Headers headers = exchange.getResponseHeaders();
+        headers.set("Content-Type", "text/html; charset=UTF-8");
+        exchange.sendResponseHeaders(200, body.length);
+        try (OutputStream os = exchange.getResponseBody()) {
+            os.write(body);
+        }
+    }
+
+    private static void handlePosts(HttpExchange exchange) throws IOException {
+        String method = exchange.getRequestMethod();
+        String path = exchange.getRequestURI().getPath(); // e.g. /api/posts or /api/posts/1/like
+
+        if ("/api/posts".equals(path)) {
+            if ("GET".equalsIgnoreCase(method)) {
+                List<Post> list = new ArrayList<>(POSTS.values());
+                list.sort((a, b) -> Integer.compare(b.id, a.id));
+                sendJson(exchange, 200, toJsonArray(list));
+                return;
+            }
+            if ("POST".equalsIgnoreCase(method)) {
+                String raw = readBody(exchange.getRequestBody());
+                String author = defaultIfBlank(extractJsonString(raw, "author"), "Guest User");
+                String feeling = extractJsonString(raw, "feeling");
+                String content = extractJsonString(raw, "content");
+                if (content == null || content.isBlank()) {
+                    sendJson(exchange, 400, "{\"error\":\"Post content is required\"}");
+                    return;
+                }
+                int id = POST_ID_SEQ.getAndIncrement();
+                Post post = new Post(id, author.trim(), feeling == null ? "" : feeling.trim(), content.trim());
+                POSTS.put(id, post);
+                sendJson(exchange, 201, post.toJson());
+                return;
+            }
+            sendText(exchange, 405, "Method Not Allowed");
+            return;
+        }
+
+        Matcher likeMatcher = Pattern.compile("^/api/posts/(\\d+)/like$").matcher(path);
+        if (likeMatcher.matches() && "POST".equalsIgnoreCase(method)) {
+            int id = Integer.parseInt(likeMatcher.group(1));
+            Post post = POSTS.get(id);
+            if (post == null) {
+                sendJson(exchange, 404, "{\"error\":\"Post not found\"}");
+                return;
+            }
+            synchronized (post) {
+                post.likedByMe = !post.likedByMe;
+                post.likes += post.likedByMe ? 1 : -1;
+            }
+            sendJson(exchange, 200, post.toJson());
+            return;
+        }
+
+        Matcher commentMatcher = Pattern.compile("^/api/posts/(\\d+)/comments$").matcher(path);
+        if (commentMatcher.matches() && "POST".equalsIgnoreCase(method)) {
+            int id = Integer.parseInt(commentMatcher.group(1));
+            Post post = POSTS.get(id);
+            if (post == null) {
+                sendJson(exchange, 404, "{\"error\":\"Post not found\"}");
+                return;
+            }
+            String raw = readBody(exchange.getRequestBody());
+            String author = defaultIfBlank(extractJsonString(raw, "author"), "Guest User");
+            String text = extractJsonString(raw, "text");
+            if (text == null || text.isBlank()) {
+                sendJson(exchange, 400, "{\"error\":\"Comment text is required\"}");
+                return;
+            }
+            synchronized (post) {
+                post.comments.add(new Comment(author.trim(), text.trim()));
+            }
+            sendJson(exchange, 201, post.toJson());
+            return;
+        }
+
+        sendJson(exchange, 404, "{\"error\":\"Not found\"}");
+    }
+
+    private static String readBody(InputStream is) throws IOException {
+        return new String(is.readAllBytes(), StandardCharsets.UTF_8);
+    }
+
+    private static String defaultIfBlank(String val, String fallback) {
+        return (val == null || val.isBlank()) ? fallback : val;
+    }
+
+    private static String extractJsonString(String json, String key) {
+        Pattern p = Pattern.compile("\"" + Pattern.quote(key) + "\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"");
+        Matcher m = p.matcher(json);
+        if (!m.find()) return null;
+        return m.group(1)
+                .replace("\\\"", "\"")
+                .replace("\\\\", "\\")
+                .replace("\\n", "\n")
+                .replace("\\r", "\r")
+                .replace("\\t", "\t");
+    }
+
+    private static String escapeJson(String s) {
+        if (s == null) return "";
+        return s.replace("\\", "\\\\")
+                .replace("\"", "\\\"")
+                .replace("\n", "\\n")
+                .replace("\r", "\\r")
+                .replace("\t", "\\t");
+    }
+
+    private static String toJsonArray(List<Post> posts) {
+        StringBuilder sb = new StringBuilder("[");
+        for (int i = 0; i < posts.size(); i++) {
+            if (i > 0) sb.append(",");
+            sb.append(posts.get(i).toJson());
+        }
+        sb.append("]");
+        return sb.toString();
+    }
+
+    private static void sendJson(HttpExchange exchange, int status, String json) throws IOException {
+        byte[] bytes = json.getBytes(StandardCharsets.UTF_8);
+        Headers headers = exchange.getResponseHeaders();
+        headers.set("Content-Type", "application/json; charset=UTF-8");
+        exchange.sendResponseHeaders(status, bytes.length);
+        try (OutputStream os = exchange.getResponseBody()) {
+            os.write(bytes);
+        }
+    }
+
+    private static void sendText(HttpExchange exchange, int status, String text) throws IOException {
+        byte[] bytes = text.getBytes(StandardCharsets.UTF_8);
+        exchange.getResponseHeaders().set("Content-Type", "text/plain; charset=UTF-8");
+        exchange.sendResponseHeaders(status, bytes.length);
+        try (OutputStream os = exchange.getResponseBody()) {
+            os.write(bytes);
+        }
+    }
+
+    private static final class Post {
+        final int id;
+        final String author;
+        final String feeling;
+        final String content;
+        final String createdAt = Instant.now().toString();
+        int likes = 0;
+        boolean likedByMe = false;
+        final List<Comment> comments = Collections.synchronizedList(new ArrayList<>());
+
+        Post(int id, String author, String feeling, String content) {
+            this.id = id;
+            this.author = author;
+            this.feeling = feeling;
+            this.content = content;
+        }
+
+        String toJson() {
+            StringBuilder cJson = new StringBuilder("[");
+            synchronized (comments) {
+                for (int i = 0; i < comments.size(); i++) {
+                    if (i > 0) cJson.append(",");
+                    cJson.append(comments.get(i).toJson());
+                }
+            }
+            cJson.append("]");
+            return "{"
+                    + "\"id\":" + id + ","
+                    + "\"author\":\"" + escapeJson(author) + "\","
+                    + "\"feeling\":\"" + escapeJson(feeling) + "\","
+                    + "\"content\":\"" + escapeJson(content) + "\","
+                    + "\"createdAt\":\"" + escapeJson(createdAt) + "\","
+                    + "\"likes\":" + likes + ","
+                    + "\"likedByMe\":" + likedByMe + ","
+                    + "\"comments\":" + cJson
+                    + "}";
+        }
+    }
+
+    private static final class Comment {
+        final String author;
+        final String text;
+
+        Comment(String author, String text) {
+            this.author = author;
+            this.text = text;
+        }
+
+        String toJson() {
+            return "{\"author\":\"" + escapeJson(author) + "\",\"text\":\"" + escapeJson(text) + "\"}";
+        }
+    }
+
+    private static final String HTML_PAGE = """
+            <!doctype html>
+            <html lang="en">
+            <head>
+              <meta charset="UTF-8" />
+              <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+              <title>CHESBOOK</title>
+              <style>
+                body { font-family: system-ui, -apple-system, sans-serif; background: #f0f2f5; margin: 0; color: #050505; }
+                header { position: sticky; top: 0; background: #fff; padding: 12px 20px; box-shadow: 0 1px 4px rgba(0,0,0,.1); display: flex; align-items: center; gap: 12px; }
+                .logo { background: #1877f2; color: #fff; font-weight: 700; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-size: 20px; }
+                main { max-width: 640px; margin: 20px auto; padding: 0 12px; display: grid; gap: 16px; }
+                .card { background: #fff; border-radius: 10px; padding: 14px 16px; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+                textarea, input { width: 100%; box-sizing: border-box; border: 1px solid #ccd0d5; border-radius: 8px; padding: 10px; font-family: inherit; }
+                .row { display: flex; gap: 8px; margin-top: 8px; }
+                button { background: #1877f2; color: #fff; border: 0; border-radius: 6px; padding: 8px 14px; font-weight: 600; cursor: pointer; }
+                button.secondary { background: #e4e6eb; color: #050505; }
+                button.liked { background: #e7f3ff; color: #1877f2; }
+                .meta { font-size: 13px; color: #65676b; margin-bottom: 8px; }
+                .actions { display: flex; gap: 8px; border-top: 1px solid #e4e6eb; margin-top: 10px; padding-top: 10px; }
+                .comments { margin-top: 10px; display: grid; gap: 6px; }
+                .comment { background: #f0f2f5; border-radius: 8px; padding: 8px 10px; font-size: 14px; }
+              </style>
+            </head>
+            <body>
+              <header>
+                <div class="logo">C</div>
+                <strong>CHESBOOK</strong>
+              </header>
+              <main>
+                <section class="card">
+                  <div class="row" style="margin-top:0">
+                    <input id="author" placeholder="Your name" value="You" />
+                    <input id="feeling" placeholder="Feeling (optional)" />
+                  </div>
+                  <div class="row">
+                    <textarea id="content" rows="3" placeholder="What's on your mind on CHESBOOK?"></textarea>
+                  </div>
+                  <div class="row" style="justify-content:flex-end">
+                    <button onclick="createPost()">Post</button>
+                  </div>
+                </section>
+                <div id="feed"></div>
+              </main>
+              <script>
+                async function loadPosts() {
+                  const res = await fetch('/api/posts');
+                  const posts = await res.json();
+                  const feed = document.getElementById('feed');
+                  feed.innerHTML = posts.map(p => `
+                    <article class="card">
+                      <div class="meta"><strong>${esc(p.author)}</strong> ${p.feeling ? '— ' + esc(p.feeling) : ''} · ${new Date(p.createdAt).toLocaleTimeString()}</div>
+                      <div>${esc(p.content)}</div>
+                      <div class="actions">
+                        <button class="${p.likedByMe ? 'liked' : 'secondary'}" onclick="toggleLike(${p.id})">Like (${p.likes})</button>
+                      </div>
+                      <div class="comments">
+                        ${p.comments.map(c => `<div class="comment"><strong>${esc(c.author)}:</strong> ${esc(c.text)}</div>`).join('')}
+                        <div class="row">
+                          <input id="c-${p.id}" placeholder="Write a comment..." />
+                          <button class="secondary" onclick="addComment(${p.id})">Reply</button>
+                        </div>
+                      </div>
+                    </article>
+                  `).join('');
+                }
+                async function createPost() {
+                  const author = document.getElementById('author').value;
+                  const feeling = document.getElementById('feeling').value;
+                  const content = document.getElementById('content').value;
+                  const res = await fetch('/api/posts', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ author, feeling, content })
+                  });
+                  if (res.ok) {
+                    document.getElementById('content').value = '';
+                    loadPosts();
+                  }
+                }
+                async function toggleLike(id) {
+                  await fetch(`/api/posts/${id}/like`, { method: 'POST' });
+                  loadPosts();
+                }
+                async function addComment(id) {
+                  const input = document.getElementById(`c-${id}`);
+                  const author = document.getElementById('author').value;
+                  const text = input.value;
+                  if (!text.trim()) return;
+                  await fetch(`/api/posts/${id}/comments`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ author, text })
+                  });
+                  input.value = '';
+                  loadPosts();
+                }
+                function esc(s) {
+                  return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+                }
+                loadPosts();
+              </script>
+            </body>
+            </html>
+            """;
+}
