@@ -8,196 +8,386 @@
 <title>Desi Social</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f0f2f5;font-family:Arial,sans-serif;color:#222}
-header{background:#087f5b;color:white;padding:16px;font-size:25px;font-weight:bold}
+body{margin:0;background:#f0f2f5;color:#222;font-family:Arial,sans-serif}
+header{background:#087f5b;color:white;padding:16px;font-size:24px;font-weight:bold;position:sticky;top:0;z-index:5}
 main{max-width:650px;margin:auto;padding:12px}
 .card{background:white;padding:15px;border-radius:12px;margin-bottom:12px;box-shadow:0 1px 5px #ddd}
-input,textarea,button{width:100%;padding:12px;margin:5px 0;border:1px solid #ddd;border-radius:8px;font-size:16px}
-button{background:#087f5b;color:white;border:0;font-weight:bold}
+input,textarea,button,select{width:100%;padding:12px;margin:5px 0;border:1px solid #ddd;border-radius:8px;font-size:15px}
+button{background:#087f5b;color:white;border:0;font-weight:bold;cursor:pointer}
 .secondary{background:#e8f5ef;color:#087f5b}
-.post img,.post video{width:100%;border-radius:10px;margin-top:8px}
+.danger{background:#c62828;color:white}
+.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.menu button{font-size:13px;padding:12px 4px}
+.hidden{display:none!important}
 .small{font-size:13px;color:#777}
+.post img,.post video{width:100%;border-radius:10px;margin-top:8px}
 .actions{display:flex;gap:8px}
 .actions button{flex:1}
-.hidden{display:none}
+.avatar{width:85px;height:85px;border-radius:50%;object-fit:cover;background:#ddd}
+body.dark{background:#171717;color:#eee}
+body.dark .card{background:#292929;color:#eee}
+body.dark input,body.dark textarea,body.dark select{background:#333;color:white;border-color:#555}
+body.dark .small{color:#bbb}
 </style>
 </head>
 <body>
 <header>🌿 Desi Social</header>
 <main>
 
-<div class="card" id="login">
-<h3>👋 Desi Social में आपका स्वागत है</h3>
-<input id="username" placeholder="अपना नाम लिखें">
+<section id="login" class="card">
+<h2>🌿 Desi Social में आपका स्वागत है</h2>
+<input id="loginName" placeholder="अपना नाम लिखें">
 <button id="loginBtn">Login करें</button>
-<p class="small">यह Demo Login है। अभी मोबाइल OTP की जरूरत नहीं है।</p>
-</div>
+<p class="small">यह Demo Login है। OTP की जरूरत नहीं है।</p>
+</section>
 
 <div id="app" class="hidden">
+
 <div class="card">
-<h3>👤 मेरा Profile</h3>
-<p id="profileName"></p>
-<button class="secondary" id="logoutBtn">Logout</button>
+<div class="menu">
+<button onclick="page('home')">🏠 Home</button>
+<button onclick="page('profile')">👤 Profile</button>
+<button onclick="page('settings')">⚙️ Settings</button>
+<button onclick="page('friends')">👥 Friends</button>
+<button onclick="page('notifications')">🔔 Notifications</button>
+<button onclick="page('help')">❓ Help</button>
+</div>
 </div>
 
+<section id="home">
 <div class="card">
 <h3>✍️ नई पोस्ट बनाएं</h3>
 <textarea id="postText" rows="3" placeholder="आप क्या सोच रहे हैं?"></textarea>
-<input type="file" id="media" accept="image/*,video/*">
-<button id="postBtn">पोस्ट शेयर करें</button>
+<input id="postFile" type="file" accept="image/*,video/*">
+<button onclick="createPost()">पोस्ट शेयर करें</button>
 </div>
-
 <div class="card">
 <h3>📰 Desi Social Feed</h3>
 <div id="feed"></div>
 </div>
+</section>
+
+<section id="profile" class="hidden">
+<div class="card">
+<h3>👤 मेरा Profile</h3>
+<img id="avatar" class="avatar" alt="Profile photo">
+<p id="profileName"></p>
+<p id="profileBio" class="small"></p>
+<button onclick="editProfile()">✏️ Edit Profile</button>
+</div>
+<div class="card">
+<h3>मेरी जानकारी</h3>
+<p id="profileStats"></p>
+</div>
+</section>
+
+<section id="settings" class="hidden">
+<div class="card">
+<h3>⚙️ सभी Settings</h3>
+<p class="small">अपनी पसंद के अनुसार सेटिंग बदलें।</p>
 </div>
 
+<div class="card">
+<h3>👤 Profile Settings</h3>
+<label>नाम</label>
+<input id="settingName" placeholder="अपना नाम">
+<label>Bio</label>
+<textarea id="settingBio" placeholder="अपने बारे में लिखें"></textarea>
+<label>Profile Photo</label>
+<input id="settingPhoto" type="file" accept="image/*">
+<button onclick="saveProfile()">Profile सेव करें</button>
+</div>
+
+<div class="card">
+<h3>🔒 Privacy Settings</h3>
+<label><input id="privateAccount" type="checkbox" style="width:auto"> Private Account</label>
+<label><input id="showOnline" type="checkbox" style="width:auto"> Online Status दिखाएं</label>
+<label><input id="allowComments" type="checkbox" style="width:auto"> पोस्ट पर Comments की अनुमति</label>
+<button onclick="savePrivacy()">Privacy सेव करें</button>
+</div>
+
+<div class="card">
+<h3>🔔 Notification Settings</h3>
+<label><input id="likeNotify" type="checkbox" style="width:auto"> Like Notifications</label>
+<label><input id="commentNotify" type="checkbox" style="width:auto"> Comment Notifications</label>
+<label><input id="followNotify" type="checkbox" style="width:auto"> Follow Notifications</label>
+<button onclick="saveNotifications()">Notifications सेव करें</button>
+</div>
+
+<div class="card">
+<h3>🎨 Appearance Settings</h3>
+<label>Theme चुनें</label>
+<select id="themeSelect">
+<option value="light">Light Mode</option>
+<option value="dark">Dark Mode</option>
+</select>
+<button onclick="saveTheme()">Theme सेव करें</button>
+</div>
+
+<div class="card">
+<h3>🌐 Language Settings</h3>
+<select id="language">
+<option value="hi">हिन्दी</option>
+<option value="en">English</option>
+</select>
+<button onclick="saveLanguage()">Language सेव करें</button>
+<p class="small">भाषा सेटिंग अभी Demo में सेव होगी।</p>
+</div>
+
+<div class="card">
+<h3>🛡️ Account Settings</h3>
+<p class="small">आपका Demo Account इसी डिवाइस पर सेव रहता है।</p>
+<button class="secondary" onclick="exportData()">अपना डेटा डाउनलोड करें</button>
+<button class="danger" onclick="logout()">Logout</button>
+</div>
+
+<div class="card">
+<h3>ℹ️ Desi Social</h3>
+<p>Version 2.0 Demo</p>
+<p>Founder: Chandan Kumar Singh</p>
+<p class="small">अभी यह शुरुआती Demo Version है।</p>
+</div>
+</section>
+
+<section id="friends" class="hidden">
+<div class="card">
+<h3>👥 Friends & Follow</h3>
+<p>Friends और Follow की सुविधा आगे ऑनलाइन सर्वर से जोड़ी जाएगी।</p>
+</div>
+</section>
+
+<section id="notifications" class="hidden">
+<div class="card">
+<h3>🔔 Notifications</h3>
+<p>अभी आपके लिए कोई नई Notification नहीं है।</p>
+</div>
+</section>
+
+<section id="help" class="hidden">
+<div class="card">
+<h3>❓ Help & Support</h3>
+<p>Desi Social Demo सहायता</p>
+<p>अपनी समस्या या सुझाव लिखें:</p>
+<textarea id="helpText" placeholder="अपनी समस्या लिखें"></textarea>
+<button onclick="sendHelp()">संदेश सेव करें</button>
+<p class="small">संदेश अभी इसी डिवाइस में सेव होगा, टीम को नहीं भेजा जाएगा।</p>
+</div>
+</section>
+
+</div>
 </main>
+
 <script>
+const $=id=>document.getElementById(id);
 let user=localStorage.getItem("dsUser")||"";
+let profile=JSON.parse(localStorage.getItem("dsProfile")||"{}");
+let privacy=JSON.parse(localStorage.getItem("dsPrivacy")||"{}");
+let notices=JSON.parse(localStorage.getItem("dsNotices")||"{}");
 let posts=JSON.parse(localStorage.getItem("dsPosts")||"[]");
 
-const login=document.getElementById("login");
-const app=document.getElementById("app");
-
-function showApp(){
+function save(key,value){localStorage.setItem(key,JSON.stringify(value))}
+function page(name){
+["home","profile","settings","friends","notifications","help"].forEach(id=>$(id).classList.add("hidden"));
+$(name).classList.remove("hidden");
+if(name==="profile")showProfile();
+if(name==="settings")loadSettings();
+}
+function start(){
 if(user){
-login.classList.add("hidden");
-app.classList.remove("hidden");
-document.getElementById("profileName").textContent="नमस्ते, "+user;
-}else{
-login.classList.remove("hidden");
-app.classList.add("hidden");
-}
+$("login").classList.add("hidden");
+$("app").classList.remove("hidden");
+showProfile();
 showPosts();
+}else{
+$("login").classList.remove("hidden");
+$("app").classList.add("hidden");
 }
-
-document.getElementById("loginBtn").onclick=()=>{
-let name=document.getElementById("username").value.trim();
-if(!name){alert("अपना नाम लिखें");return;}
-user=name;
+}
+$("loginBtn").onclick=()=>{
+let n=$("loginName").value.trim();
+if(!n)return alert("अपना नाम लिखें");
+user=n;
 localStorage.setItem("dsUser",user);
-showApp();
+if(!profile.name)profile.name=user;
+save("dsProfile",profile);
+start();
 };
-
-document.getElementById("logoutBtn").onclick=()=>{
+function logout(){
+if(confirm("क्या आप Logout करना चाहते हैं?")){
 user="";
 localStorage.removeItem("dsUser");
-showApp();
-};
-
-function savePosts(){
-localStorage.setItem("dsPosts",JSON.stringify(posts));
+start();
 }
-
+}
+function showProfile(){
+$("profileName").textContent=profile.name||user;
+$("profileBio").textContent=profile.bio||"अपना Bio जोड़ें";
+$("avatar").src=profile.photo||"";
+$("profileStats").textContent="आपकी पोस्ट: "+posts.filter(p=>p.user===user).length;
+}
+function editProfile(){
+page("settings");
+}
+function loadSettings(){
+$("settingName").value=profile.name||user;
+$("settingBio").value=profile.bio||"";
+$("privateAccount").checked=!!privacy.private;
+$("showOnline").checked=privacy.online!==false;
+$("allowComments").checked=privacy.comments!==false;
+$("likeNotify").checked=notices.likes!==false;
+$("commentNotify").checked=notices.comments!==false;
+$("followNotify").checked=notices.follows!==false;
+$("themeSelect").value=localStorage.getItem("dsTheme")||"light";
+$("language").value=localStorage.getItem("dsLanguage")||"hi";
+}
+function saveProfile(){
+let name=$("settingName").value.trim();
+if(!name)return alert("नाम लिखें");
+profile.name=name;
+profile.bio=$("settingBio").value.trim();
+let file=$("settingPhoto").files[0];
+function finish(){
+save("dsProfile",profile);
+user=name;
+localStorage.setItem("dsUser",user);
+showProfile();
+alert("Profile सेव हो गई!");
+}
+if(file){
+if(file.size>1000000)return alert("1 MB से छोटी फोटो चुनें");
+let r=new FileReader();
+r.onload=()=>{profile.photo=r.result;finish()};
+r.readAsDataURL(file);
+}else finish();
+}
+function savePrivacy(){
+privacy={
+private:$("privateAccount").checked,
+online:$("showOnline").checked,
+comments:$("allowComments").checked
+};
+save("dsPrivacy",privacy);
+alert("Privacy Settings सेव हो गईं");
+}
+function saveNotifications(){
+notices={
+likes:$("likeNotify").checked,
+comments:$("commentNotify").checked,
+follows:$("followNotify").checked
+};
+save("dsNotices",notices);
+alert("Notification Settings सेव हो गईं");
+}
+function saveTheme(){
+let t=$("themeSelect").value;
+localStorage.setItem("dsTheme",t);
+applyTheme();
+alert("Theme सेव हो गई");
+}
+function applyTheme(){
+document.body.classList.toggle("dark",localStorage.getItem("dsTheme")==="dark");
+}
+function saveLanguage(){
+localStorage.setItem("dsLanguage",$("language").value);
+alert("Language सेव हो गई");
+}
+function createPost(){
+let text=$("postText").value.trim();
+let file=$("postFile").files[0];
+if(!text&&!file)return alert("कुछ लिखें या फोटो चुनें");
+if(file&&file.size>1500000)return alert("1.5 MB से छोटी फाइल चुनें");
+function publish(media="",type=""){
+posts.push({
+user:profile.name||user,text,media,type,
+likes:0,comments:[],
+date:new Date().toLocaleString("hi-IN")
+});
+save("dsPosts",posts);
+$("postText").value="";
+$("postFile").value="";
+showPosts();
+alert("पोस्ट सेव हो गई");
+}
+if(file){
+let r=new FileReader();
+r.onload=()=>publish(r.result,file.type.startsWith("video")?"video":"img");
+r.readAsDataURL(file);
+}else publish();
+}
 function showPosts(){
-let feed=document.getElementById("feed");
+let feed=$("feed");
 feed.innerHTML="";
 if(!posts.length){
-feed.innerHTML="<p>अभी कोई पोस्ट नहीं है। पहली पोस्ट आप करें!</p>";
+feed.textContent="अभी कोई पोस्ट नहीं है। पहली पोस्ट आप करें!";
 return;
 }
-posts.slice().reverse().forEach((p)=>{
+posts.slice().reverse().forEach(p=>{
 let box=document.createElement("div");
 box.className="post card";
-
 let name=document.createElement("b");
 name.textContent="👤 "+p.user;
-
 let date=document.createElement("p");
 date.className="small";
 date.textContent=p.date;
-
 let content=document.createElement("p");
 content.textContent=p.text;
-
 box.append(name,date,content);
-
 if(p.media){
-let media=document.createElement(p.type);
-media.src=p.media;
-if(p.type==="video")media.controls=true;
-box.append(media);
+let m=document.createElement(p.type);
+m.src=p.media;
+if(p.type==="video")m.controls=true;
+box.append(m);
 }
-
 let actions=document.createElement("div");
 actions.className="actions";
-
 let like=document.createElement("button");
 like.textContent="👍 Like "+p.likes;
 like.onclick=()=>{
 p.likes++;
-savePosts();
+save("dsPosts",posts);
 showPosts();
 };
-
 let comment=document.createElement("button");
-comment.textContent="💬 Comment";
 comment.className="secondary";
+comment.textContent="💬 Comment";
 comment.onclick=()=>{
-let c=prompt("अपना कमेंट लिखें");
+if(privacy.comments===false)return alert("Comments बंद हैं");
+let c=prompt("अपना Comment लिखें");
 if(c&&c.trim()){
-p.comments.push(user+": "+c.trim());
-savePosts();
+p.comments.push((profile.name||user)+": "+c.trim());
+save("dsPosts",posts);
 showPosts();
 }
 };
-
 actions.append(like,comment);
 box.append(actions);
-
-p.comments.forEach(c=>{
+(p.comments||[]).forEach(c=>{
 let line=document.createElement("p");
 line.className="small";
 line.textContent="💬 "+c;
 box.append(line);
 });
-
 feed.append(box);
 });
 }
-
-document.getElementById("postBtn").onclick=()=>{
-let text=document.getElementById("postText").value.trim();
-let file=document.getElementById("media").files[0];
-
-if(!text&&!file){
-alert("कुछ लिखें या फोटो चुनें");
-return;
+function exportData(){
+let data={profile,privacy,notices,posts};
+let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+let a=document.createElement("a");
+a.href=URL.createObjectURL(blob);
+a.download="desi-social-data.json";
+a.click();
+URL.revokeObjectURL(a.href);
 }
-if(file&&file.size>1500000){
-alert("1.5 MB से छोटी फोटो या वीडियो चुनें");
-return;
+function sendHelp(){
+let msg=$("helpText").value.trim();
+if(!msg)return alert("अपनी समस्या लिखें");
+localStorage.setItem("dsHelpMessage",msg);
+$("helpText").value="";
+alert("संदेश इस डिवाइस पर सेव हुआ");
 }
-
-function publish(media="",type=""){
-posts.push({
-user:user,
-text:text,
-media:media,
-type:type,
-likes:0,
-comments:[],
-date:new Date().toLocaleString("hi-IN")
-});
-savePosts();
-document.getElementById("postText").value="";
-document.getElementById("media").value="";
-showPosts();
-alert("पोस्ट सेव हो गई!");
-}
-
-if(file){
-let reader=new FileReader();
-reader.onload=()=>publish(reader.result,file.type.startsWith("video")?"video":"img");
-reader.readAsDataURL(file);
-}else{
-publish();
-}
-};
-
-showApp();
+applyTheme();
+start();
 </script>
 </body>
 </html>
