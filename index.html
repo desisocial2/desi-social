@@ -3,203 +3,201 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#087f5b">
 <title>Desi Social</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f0f2f5;font-family:Arial,sans-serif;color:#222}
-header{background:#087f5b;color:white;padding:15px;font-size:24px;font-weight:bold;position:sticky;top:0}
+header{background:#087f5b;color:white;padding:16px;font-size:25px;font-weight:bold}
 main{max-width:650px;margin:auto;padding:12px}
-.card{background:white;border-radius:12px;padding:15px;margin-bottom:13px;box-shadow:0 1px 5px #ddd}
-input,textarea,button{font:inherit;padding:11px;border:1px solid #ddd;border-radius:8px;width:100%;margin:5px 0}
+.card{background:white;padding:15px;border-radius:12px;margin-bottom:12px;box-shadow:0 1px 5px #ddd}
+input,textarea,button{width:100%;padding:12px;margin:5px 0;border:1px solid #ddd;border-radius:8px;font-size:16px}
 button{background:#087f5b;color:white;border:0;font-weight:bold}
-button.secondary{background:#e8f5ef;color:#087f5b}
+.secondary{background:#e8f5ef;color:#087f5b}
 .post img,.post video{width:100%;border-radius:10px;margin-top:8px}
-.post-actions{display:flex;gap:8px}
-.post-actions button{flex:1}
-.small{font-size:13px;color:#666}
+.small{font-size:13px;color:#777}
+.actions{display:flex;gap:8px}
+.actions button{flex:1}
+.hidden{display:none}
 </style>
 </head>
 <body>
 <header>🌿 Desi Social</header>
 <main>
+
+<div class="card" id="login">
+<h3>👋 Desi Social में आपका स्वागत है</h3>
+<input id="username" placeholder="अपना नाम लिखें">
+<button id="loginBtn">Login करें</button>
+<p class="small">यह Demo Login है। अभी मोबाइल OTP की जरूरत नहीं है।</p>
+</div>
+
+<div id="app" class="hidden">
 <div class="card">
-<h3>📱 मोबाइल से लॉगिन</h3>
-<p class="small">मोबाइल नंबर डालकर OTP प्राप्त करें।</p>
-<input id="phone" type="tel" placeholder="+91 9876543210">
-<div id="recaptcha-container"></div>
-<button id="sendOtp">OTP भेजें</button>
-<input id="otp" type="number" placeholder="OTP डालें">
-<button id="verifyOtp">OTP Verify करें</button>
-<button class="secondary" id="logout">Logout</button>
-<p id="status">लॉगिन नहीं हुआ है</p>
+<h3>👤 मेरा Profile</h3>
+<p id="profileName"></p>
+<button class="secondary" id="logoutBtn">Logout</button>
 </div>
 
 <div class="card">
 <h3>✍️ नई पोस्ट बनाएं</h3>
-<textarea id="postText" rows="3" placeholder="आपके मन में क्या चल रहा है?"></textarea>
-<input id="media" type="file" accept="image/*,video/*">
-<button id="publish">पोस्ट शेयर करें</button>
+<textarea id="postText" rows="3" placeholder="आप क्या सोच रहे हैं?"></textarea>
+<input type="file" id="media" accept="image/*,video/*">
+<button id="postBtn">पोस्ट शेयर करें</button>
 </div>
 
 <div class="card">
 <h3>📰 Desi Social Feed</h3>
 <div id="feed"></div>
 </div>
-
-<div class="card">
-<h3>आगे आने वाले फीचर</h3>
-<p>🎬 Reels और वीडियो</p>
-<p>👥 Friends और Follow</p>
-<p>💬 Chat और Messaging</p>
-<p>🔴 Live Video</p>
-<p>💰 Creator Monetization</p>
-<p class="small">ये फीचर अभी तैयार नहीं हैं। इन्हें आगे सर्वर से जोड़ना होगा।</p>
 </div>
+
 </main>
+<script>
+let user=localStorage.getItem("dsUser")||"";
+let posts=JSON.parse(localStorage.getItem("dsPosts")||"[]");
 
-<script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import {
-getAuth,RecaptchaVerifier,signInWithPhoneNumber,
-onAuthStateChanged,signOut
-} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+const login=document.getElementById("login");
+const app=document.getElementById("app");
 
-const firebaseConfig={
-apiKey:"AIzaSyDcngtzYjrTMOq4R2QUVdhx3r4gZCdUw0o",
-authDomain:"desi-social-2ce8c.firebaseapp.com",
-projectId:"desi-social-2ce8c",
-storageBucket:"desi-social-2ce8c.firebasestorage.app",
-messagingSenderId:"142578477989",
-appId:"1:142578477989:web:fcd7d64a41b4261bd2d64c"
-};
-
-const app=initializeApp(firebaseConfig);
-const auth=getAuth(app);
-let confirmation=null;
-let verifier=null;
-const status=document.getElementById("status");
-
-onAuthStateChanged(auth,user=>{
-status.textContent=user?"लॉगिन सफल: "+user.phoneNumber:"लॉगिन नहीं हुआ है";
-});
-
-document.getElementById("sendOtp").onclick=async()=>{
-try{
-const phone=document.getElementById("phone").value.trim();
-if(!phone){alert("मोबाइल नंबर डालें");return;}
-if(!verifier){
-verifier=new RecaptchaVerifier(auth,"recaptcha-container",{size:"normal"});
+function showApp(){
+if(user){
+login.classList.add("hidden");
+app.classList.remove("hidden");
+document.getElementById("profileName").textContent="नमस्ते, "+user;
+}else{
+login.classList.remove("hidden");
+app.classList.add("hidden");
 }
-confirmation=await signInWithPhoneNumber(auth,phone,verifier);
-alert("OTP भेज दिया गया है");
-}catch(e){
-alert("OTP Error: "+e.message);
-if(verifier){verifier.clear();verifier=null;}
+showPosts();
 }
+
+document.getElementById("loginBtn").onclick=()=>{
+let name=document.getElementById("username").value.trim();
+if(!name){alert("अपना नाम लिखें");return;}
+user=name;
+localStorage.setItem("dsUser",user);
+showApp();
 };
 
-document.getElementById("verifyOtp").onclick=async()=>{
-try{
-const code=document.getElementById("otp").value.trim();
-if(!confirmation){alert("पहले OTP भेजें");return;}
-if(!code){alert("OTP डालें");return;}
-await confirmation.confirm(code);
-alert("लॉगिन सफल!");
-}catch(e){alert("OTP Error: "+e.message);}
+document.getElementById("logoutBtn").onclick=()=>{
+user="";
+localStorage.removeItem("dsUser");
+showApp();
 };
 
-document.getElementById("logout").onclick=async()=>{
-try{await signOut(auth);alert("Logout हो गया");}
-catch(e){alert(e.message);}
-};
-
-const feed=document.getElementById("feed");
-let posts=JSON.parse(localStorage.getItem("desiPosts")||"[]");
+function savePosts(){
+localStorage.setItem("dsPosts",JSON.stringify(posts));
+}
 
 function showPosts(){
+let feed=document.getElementById("feed");
 feed.innerHTML="";
-if(posts.length===0){
+if(!posts.length){
 feed.innerHTML="<p>अभी कोई पोस्ट नहीं है। पहली पोस्ट आप करें!</p>";
 return;
 }
-posts.slice().reverse().forEach(p=>{
-const div=document.createElement("div");
-div.className="post card";
-const title=document.createElement("b");
-title.textContent=p.user;
-const date=document.createElement("p");
+posts.slice().reverse().forEach((p)=>{
+let box=document.createElement("div");
+box.className="post card";
+
+let name=document.createElement("b");
+name.textContent="👤 "+p.user;
+
+let date=document.createElement("p");
 date.className="small";
 date.textContent=p.date;
-const content=document.createElement("p");
+
+let content=document.createElement("p");
 content.textContent=p.text;
-div.append(title,date,content);
+
+box.append(name,date,content);
+
 if(p.media){
-const media=document.createElement(p.type);
+let media=document.createElement(p.type);
 media.src=p.media;
 if(p.type==="video")media.controls=true;
-div.append(media);
+box.append(media);
 }
-const actions=document.createElement("div");
-actions.className="post-actions";
-const like=document.createElement("button");
+
+let actions=document.createElement("div");
+actions.className="actions";
+
+let like=document.createElement("button");
 like.textContent="👍 Like "+p.likes;
 like.onclick=()=>{
 p.likes++;
-localStorage.setItem("desiPosts",JSON.stringify(posts));
+savePosts();
 showPosts();
 };
-const comment=document.createElement("button");
+
+let comment=document.createElement("button");
 comment.textContent="💬 Comment";
 comment.className="secondary";
 comment.onclick=()=>{
-const value=prompt("अपना कमेंट लिखें");
-if(value){
-p.comments.push(value);
-localStorage.setItem("desiPosts",JSON.stringify(posts));
+let c=prompt("अपना कमेंट लिखें");
+if(c&&c.trim()){
+p.comments.push(user+": "+c.trim());
+savePosts();
 showPosts();
 }
 };
+
 actions.append(like,comment);
-div.append(actions);
+box.append(actions);
+
 p.comments.forEach(c=>{
-const line=document.createElement("p");
+let line=document.createElement("p");
 line.className="small";
 line.textContent="💬 "+c;
-div.append(line);
+box.append(line);
 });
-feed.append(div);
+
+feed.append(box);
 });
 }
 
-document.getElementById("publish").onclick=()=>{
-const text=document.getElementById("postText").value.trim();
-const file=document.getElementById("media").files[0];
-if(!text&&!file){alert("पोस्ट में कुछ लिखें या फोटो चुनें");return;}
-if(file&&file.size>1500000){
-alert("1.5 MB से छोटी फाइल चुनें");
+document.getElementById("postBtn").onclick=()=>{
+let text=document.getElementById("postText").value.trim();
+let file=document.getElementById("media").files[0];
+
+if(!text&&!file){
+alert("कुछ लिखें या फोटो चुनें");
 return;
 }
-const save=(media="",type="")=>{
+if(file&&file.size>1500000){
+alert("1.5 MB से छोटी फोटो या वीडियो चुनें");
+return;
+}
+
+function publish(media="",type=""){
 posts.push({
-user:auth.currentUser?.phoneNumber||"Desi Social User",
-text,media,type,likes:0,comments:[],
+user:user,
+text:text,
+media:media,
+type:type,
+likes:0,
+comments:[],
 date:new Date().toLocaleString("hi-IN")
 });
-localStorage.setItem("desiPosts",JSON.stringify(posts));
+savePosts();
 document.getElementById("postText").value="";
 document.getElementById("media").value="";
 showPosts();
-alert("पोस्ट इस डिवाइस पर सेव हुई");
-};
+alert("पोस्ट सेव हो गई!");
+}
+
 if(file){
-const reader=new FileReader();
-reader.onload=()=>save(reader.result,file.type.startsWith("video")?"video":"img");
+let reader=new FileReader();
+reader.onload=()=>publish(reader.result,file.type.startsWith("video")?"video":"img");
 reader.readAsDataURL(file);
-}else save();
+}else{
+publish();
+}
 };
-showPosts();
+
+showApp();
 </script>
 </body>
 </html>
