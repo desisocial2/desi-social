@@ -53,5 +53,22 @@ function demo(t){let x=document.getElementById('toast');x.textContent=t;x.style.
 function view(v,el){document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));if(el)el.classList.add('active');let c=document.getElementById('content');if(v==='home'){c.innerHTML='<div class="stories"><div class="story"><div class="avatar">+</div>आपकी स्टोरी</div><div class="story"><div class="avatar">RK</div>राहुल</div><div class="story"><div class="avatar">PS</div>पूजा</div></div><div class="composer"><div class="compose-row"><input id="quickText" placeholder="आज आपके मन में क्या है?"><button class="btn" onclick="quickPost()">पोस्ट</button></div></div><div id="feed"></div>';render();return}
 let data={reels:['🎬 रील्स','यहां शॉर्ट वीडियो की वर्टिकल फीड बनेगी। अगले चरण में वीडियो अपलोड और स्क्रॉल प्लेयर जोड़ा जाएगा।'],friends:['👥 दोस्त','लोग खोजें, फॉलो करें और फ्रेंड रिक्वेस्ट भेजें। यह अभी डेमो स्क्रीन है।'],messages:['💬 चैट','यहां निजी चैट और मैसेज इनबॉक्स होगा। असली चैट के लिए सर्वर और यूजर लॉगिन जोड़ना बाकी है।'],live:['🔴 लाइव वीडियो','लाइव शुरू करने की सुविधा अगले चरण में वीडियो स्ट्रीमिंग सेवा से जोड़ी जाएगी।'],earn:['⭐ क्रिएटर कमाई','क्रिएटर डैशबोर्ड, विज्ञापन और भुगतान सेटअप बाद में जोड़े जाएंगे। अभी कोई कमाई या भुगतान सक्रिय नहीं है।'],profile:['👤 मेरी प्रोफाइल','Desi Social सदस्य<br>पोस्ट: '+posts.length+'<br>फॉलोअर्स: डेमो<br><button class="btn light" onclick="demo(\'प्रोफाइल एडिट सुविधा जल्द आएगी।\')">प्रोफाइल एडिट करें</button>']};c.innerHTML=`<section class="post"><h2>${data[v][0]}</h2><p>${data[v][1]}</p></section>`}
 document.getElementById('search').addEventListener('input',e=>{let q=e.target.value.toLowerCase();let found=posts.filter(p=>(p.user+p.text).toLowerCase().includes(q));document.getElementById('feed').innerHTML=found.map(p=>`<article class="post"><b>${esc(p.user)}</b><p>${esc(p.text)}</p></article>`).join('')})
-render();if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
-</script></body></html>
+render();if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});   
+</script>import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import  {
+  getAuth,
+  RecaptchaVerifier,
+  signInWithPhoneNumber
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDcngtzYjrTMOq4R2QUVdhx3r4gZCdUw0o",
+  authDomain: "desi-social-2ce8c.firebaseapp.com",
+  projectId: "desi-social-2ce8c",
+  storageBucket: "desi-social-2ce8c.firebasestorage.app",
+  messagingSenderId: "142578477989",
+  appId: "1:142578477989:web:fcd7d64a41b4261bd2d64c"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app); </body> </html>
