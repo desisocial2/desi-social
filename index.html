@@ -1,10 +1,16 @@
+
 <!DOCTYPE html>
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#087f5b">
+<meta name="description" content="Desi Social - Connect with everyone">
 <title>Desi Social</title>
+
+<!-- Desi Social PWA Manifest -->
+<link rel="manifest" href="/desi-social/manifest.webmanifest">
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f0f2f5;color:#222;font-family:Arial,sans-serif}
@@ -224,9 +230,7 @@ $("profileBio").textContent=profile.bio||"अपना Bio जोड़ें";
 $("avatar").src=profile.photo||"";
 $("profileStats").textContent="आपकी पोस्ट: "+posts.filter(p=>p.user===user).length;
 }
-function editProfile(){
-page("settings");
-}
+function editProfile(){page("settings")}
 function loadSettings(){
 $("settingName").value=profile.name||user;
 $("settingBio").value=profile.bio||"";
@@ -260,26 +264,17 @@ r.readAsDataURL(file);
 }else finish();
 }
 function savePrivacy(){
-privacy={
-private:$("privateAccount").checked,
-online:$("showOnline").checked,
-comments:$("allowComments").checked
-};
+privacy={private:$("privateAccount").checked,online:$("showOnline").checked,comments:$("allowComments").checked};
 save("dsPrivacy",privacy);
 alert("Privacy Settings सेव हो गईं");
 }
 function saveNotifications(){
-notices={
-likes:$("likeNotify").checked,
-comments:$("commentNotify").checked,
-follows:$("followNotify").checked
-};
+notices={likes:$("likeNotify").checked,comments:$("commentNotify").checked,follows:$("followNotify").checked};
 save("dsNotices",notices);
 alert("Notification Settings सेव हो गईं");
 }
 function saveTheme(){
-let t=$("themeSelect").value;
-localStorage.setItem("dsTheme",t);
+localStorage.setItem("dsTheme",$("themeSelect").value);
 applyTheme();
 alert("Theme सेव हो गई");
 }
@@ -296,11 +291,7 @@ let file=$("postFile").files[0];
 if(!text&&!file)return alert("कुछ लिखें या फोटो चुनें");
 if(file&&file.size>1500000)return alert("1.5 MB से छोटी फाइल चुनें");
 function publish(media="",type=""){
-posts.push({
-user:profile.name||user,text,media,type,
-likes:0,comments:[],
-date:new Date().toLocaleString("hi-IN")
-});
+posts.push({user:profile.name||user,text,media,type,likes:0,comments:[],date:new Date().toLocaleString("hi-IN")});
 save("dsPosts",posts);
 $("postText").value="";
 $("postFile").value="";
