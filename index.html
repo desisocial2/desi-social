@@ -1,361 +1,121 @@
-
 <!DOCTYPE html>
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#087f5b">
 <meta name="description" content="Desi Social - Connect with everyone">
 <link rel="manifest" href="/desi-social/manifest.webmanifest">
 <title>Desi Social</title>
 <style>
-:root{--primary:#087f5b;--bg:#f0f2f5;--card:#fff;--text:#202124;--muted:#687078;--line:#e5e7eb}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
-body.dark{--bg:#101820;--card:#1b2733;--text:#f4f6f8;--muted:#aab4bf;--line:#34414e}
-header{height:58px;background:var(--card);display:flex;align-items:center;justify-content:space-between;padding:0 14px;position:sticky;top:0;z-index:10;border-bottom:1px solid var(--line)}
-.logo{font-size:23px;font-weight:bold;color:var(--primary)}
-.head-actions{display:flex;gap:8px}
-button,.btn{border:0;border-radius:9px;padding:10px 13px;background:var(--primary);color:white;font-weight:bold;cursor:pointer}
-button.secondary{background:var(--bg);color:var(--text);border:1px solid var(--line)}
-button:active{opacity:.8}
-input,textarea,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--text);font-size:15px;margin:5px 0}
-textarea{resize:vertical}
-#auth{max-width:420px;margin:45px auto;padding:20px;background:var(--card);border-radius:15px}
-#auth h1{text-align:center;color:var(--primary)}
-#app{display:none;max-width:1100px;margin:auto;padding:12px 12px 85px}
-.layout{display:grid;grid-template-columns:220px minmax(0,650px);gap:15px;justify-content:center}
-.sidebar{background:var(--card);border-radius:12px;padding:12px;height:max-content;position:sticky;top:70px}
-.navitem{padding:13px;border-radius:9px;cursor:pointer;font-weight:bold}
-.navitem:hover,.navitem.active{background:var(--bg);color:var(--primary)}
-main{min-width:0}
-.page{display:none}
-.page.active{display:block}
-.card{background:var(--card);border-radius:13px;padding:14px;margin-bottom:12px;border:1px solid var(--line)}
-h2{font-size:20px;margin:5px 0 14px}
-h3{font-size:16px;margin:5px 0}
-.muted{color:var(--muted);font-size:13px}
-.row{display:flex;align-items:center;gap:10px}
-.between{justify-content:space-between}
-.avatar{width:42px;height:42px;border-radius:50%;object-fit:cover;background:var(--bg);display:grid;place-items:center;font-weight:bold;color:var(--primary);flex-shrink:0}
-.stories{display:flex;gap:12px;overflow:auto;padding:5px 0 12px}
-.story{min-width:75px;text-align:center;cursor:pointer}
-.story img,.story video{width:65px;height:65px;border-radius:50%;object-fit:cover;border:3px solid var(--primary);padding:2px}
-.story span{display:block;font-size:12px;margin-top:4px}
-.post-media{width:100%;max-height:480px;object-fit:contain;border-radius:9px;background:#111;margin-top:10px}
-.actions{display:flex;justify-content:space-around;border-top:1px solid var(--line);margin-top:12px;padding-top:10px;gap:5px}
-.actions button{flex:1;background:transparent;color:var(--muted);padding:9px 3px}
-.actions button:hover{background:var(--bg)}
-.comment{padding:9px;background:var(--bg);border-radius:10px;margin-top:8px}
-.bottom{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);z-index:20;justify-content:space-around;padding:7px 2px}
-.bottom button{background:transparent;color:var(--muted);padding:7px 3px;font-size:11px;flex:1}
-.bottom button.active{color:var(--primary)}
-.theme-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.theme-option{padding:15px;border-radius:10px;color:white;text-align:center;cursor:pointer;font-weight:bold}
-.friend{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
-.message{padding:10px;margin:8px 0;border-radius:12px;background:var(--bg);max-width:85%}
-.message.mine{background:var(--primary);color:white;margin-left:auto}
-#toast{position:fixed;bottom:75px;left:50%;transform:translateX(-50%);background:#222;color:white;padding:11px 17px;border-radius:20px;display:none;z-index:50}
-.hidden{display:none!important}
-.profile-cover{height:125px;background:linear-gradient(120deg,var(--primary),#68c7a3);border-radius:12px}
-.profile-head{margin-top:-35px;padding-left:15px}
-.profile-head .avatar{width:78px;height:78px;border:4px solid var(--card)}
-@media(max-width:700px){
- .layout{display:block}.sidebar{display:none}.bottom{display:flex}
- #app{padding:8px 8px 85px}
- header{padding:0 10px}
- .logo{font-size:21px}
-}
+:root{--p:#087f5b;--bg:#f0f2f5;--card:#fff;--txt:#202124;--muted:#687078;--line:#e4e7eb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px Arial,sans-serif}
+body.dark{--bg:#101820;--card:#1b2733;--txt:#f3f5f7;--muted:#aab4bf;--line:#34414e}
+header{height:60px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:0 max(12px,calc((100% - 1100px)/2))}
+.logo{font-size:23px;font-weight:bold;color:var(--p)}button{border:0;border-radius:9px;background:var(--p);color:#fff;padding:10px 13px;font-weight:bold;cursor:pointer}
+button.alt{background:var(--bg);color:var(--txt);border:1px solid var(--line)}button:disabled{opacity:.5}
+input,textarea,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--txt);font:inherit;margin:5px 0}textarea{min-height:75px;resize:vertical}
+.wrap{max-width:1100px;margin:auto;padding:14px 10px 85px}.auth{max-width:420px;margin:45px auto;background:var(--card);padding:22px;border-radius:14px}
+.auth h1{text-align:center;color:var(--p)}.muted{color:var(--muted);font-size:13px}.layout{display:grid;grid-template-columns:210px minmax(0,680px);gap:15px;justify-content:center}
+.side,.card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:14px;margin-bottom:12px}
+.side{height:max-content;position:sticky;top:72px}.nav{display:block;width:100%;text-align:left;margin:3px 0;background:transparent;color:var(--txt)}.nav.active,.nav:hover{background:var(--bg);color:var(--p)}
+.page{display:none}.page.active{display:block}.row{display:flex;align-items:center;gap:10px}.between{justify-content:space-between}
+.avatar{width:42px;height:42px;border-radius:50%;background:var(--bg);display:grid;place-items:center;color:var(--p);font-weight:bold;overflow:hidden;flex-shrink:0}.avatar img{width:100%;height:100%;object-fit:cover}
+.stories{display:flex;gap:12px;overflow:auto;padding:8px 0}.story{min-width:75px;text-align:center;font-size:12px}.story img{width:64px;height:64px;object-fit:cover;border-radius:50%;border:3px solid var(--p)}
+.media{width:100%;max-height:480px;object-fit:contain;background:#111;border-radius:10px;margin-top:9px}.actions{display:flex;gap:5px;border-top:1px solid var(--line);margin-top:10px;padding-top:8px}.actions button{flex:1;background:transparent;color:var(--muted)}
+.comment{background:var(--bg);padding:9px;border-radius:9px;margin:7px 0}.theme{display:inline-block;padding:15px 18px;border-radius:9px;color:white;font-weight:bold;margin:4px;cursor:pointer}
+.bottom{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);z-index:20;justify-content:space-around;padding:5px}.bottom button{background:transparent;color:var(--muted);font-size:11px;padding:7px 3px;flex:1}
+.hidden{display:none!important}.status{padding:10px;border-radius:9px;background:var(--bg);margin:8px 0}.post-head{display:flex;align-items:center;gap:9px}.post-head .muted{margin-top:3px}
+@media(max-width:700px){.layout{display:block}.side{display:none}.bottom{display:flex}.wrap{padding:8px 7px 85px}}
 </style>
 </head>
 <body>
-<header>
- <div class="logo">🌐 Desi Social</div>
- <div class="head-actions">
-  <button class="secondary" onclick="showPage('search')">🔍</button>
-  <button class="secondary" onclick="showPage('notifications')">🔔</button>
-  <button class="secondary" onclick="showPage('profile')">👤</button>
- </div>
-</header>
+<header><div class="logo">🌐 Desi Social</div><div class="row"><button class="alt" onclick="go('search')">🔍</button><button class="alt" onclick="go('profile')">👤</button></div></header>
 
-<section id="auth">
- <h1>🌐 Desi Social</h1>
- <p class="muted" style="text-align:center">अपने लोगों से जुड़ें, अपनी दुनिया बनाएं</p>
- <div id="loginBox">
-  <h2>Login करें</h2>
-  <input id="loginId" placeholder="Email या Mobile Number">
-  <input id="loginPass" type="password" placeholder="Password">
-  <button style="width:100%" onclick="login()">Login</button>
-  <p style="text-align:center">नया अकाउंट? <a href="#" onclick="toggleAuth(true)">Register करें</a></p>
- </div>
- <div id="registerBox" class="hidden">
-  <h2>नया अकाउंट बनाएं</h2>
-  <input id="regName" placeholder="आपका नाम">
-  <input id="regEmail" type="email" placeholder="Email">
-  <input id="regMobile" placeholder="Mobile Number">
-  <input id="regPass" type="password" placeholder="Password">
-  <input id="regConfirm" type="password" placeholder="Confirm Password">
-  <button style="width:100%" onclick="register()">Register</button>
-  <p style="text-align:center">पहले से अकाउंट है? <a href="#" onclick="toggleAuth(false)">Login करें</a></p>
- </div>
- <p class="muted">डेमो संस्करण: अकाउंट की जानकारी इसी ब्राउज़र में सेव होती है।</p>
+<section id="auth" class="auth">
+<h1>🌐 Desi Social</h1><p class="muted" style="text-align:center">अपनी कम्युनिटी से जुड़ें</p>
+<div id="loginBox"><h3>Login</h3><input id="email" type="email" placeholder="Email"><input id="password" type="password" placeholder="Password"><button style="width:100%" id="loginBtn">Login</button><p>नया अकाउंट? <a href="#" id="showRegister">Register करें</a></p></div>
+<div id="registerBox" class="hidden"><h3>नया अकाउंट</h3><input id="regName" placeholder="पूरा नाम"><input id="regEmail" type="email" placeholder="Email"><input id="regPass" type="password" placeholder="Password (कम से कम 6 अक्षर)"><button style="width:100%" id="registerBtn">Register</button><p>पहले से अकाउंट है? <a href="#" id="showLogin">Login करें</a></p></div>
+<p class="muted">आपका अकाउंट Firebase Authentication से सुरक्षित रूप से मैनेज होगा।</p><div id="authMsg" class="muted"></div>
 </section>
 
-<div id="app">
- <div class="layout">
-  <aside class="sidebar">
-   <div class="navitem active" onclick="showPage('home')">🏠 Home</div>
-   <div class="navitem" onclick="showPage('reels')">🎬 Reels</div>
-   <div class="navitem" onclick="showPage('friends')">👥 Friends</div>
-   <div class="navitem" onclick="showPage('messages')">💬 Messages</div>
-   <div class="navitem" onclick="showPage('notifications')">🔔 Notifications</div>
-   <div class="navitem" onclick="showPage('profile')">👤 Profile</div>
-   <div class="navitem" onclick="showPage('search')">🔍 Search</div>
-   <div class="navitem" onclick="showPage('settings')">⚙️ Settings</div>
-   <div class="navitem" onclick="logout()">🚪 Logout</div>
-  </aside>
+<div id="app" class="wrap hidden">
+<div class="layout">
+<aside class="side">
+<button class="nav active" data-page="home">🏠 Home Feed</button>
+<button class="nav" data-page="reels">🎬 Reels</button>
+<button class="nav" data-page="friends">👥 People / Follow</button>
+<button class="nav" data-page="messages">💬 Messages</button>
+<button class="nav" data-page="notifications">🔔 Notifications</button>
+<button class="nav" data-page="profile">👤 Profile</button>
+<button class="nav" data-page="search">🔎 Search</button>
+<button class="nav" data-page="settings">⚙️ Settings</button>
+<button class="nav" id="logoutBtn">🚪 Logout</button>
+</aside>
+<main>
+<section id="home" class="page active">
+<div class="card"><div class="row between"><b>Stories</b><span class="muted">Demo UI</span></div><div id="stories" class="stories"><span class="muted">Stories फीचर अगले चरण में जोड़ा जाएगा।</span></div></div>
+<div class="card"><div class="row"><div class="avatar" id="myAvatar">D</div><b id="welcomeName">नमस्ते!</b></div>
+<textarea id="postText" placeholder="आपके मन में क्या चल रहा है?"></textarea>
+<label class="muted">फोटो / वीडियो (Firebase Storage चालू होने पर)</label><input id="postFile" type="file" accept="image/*,video/*">
+<button id="publishBtn">पोस्ट शेयर करें</button><div id="uploadStatus" class="muted"></div></div>
+<div id="feed"></div>
+</section>
+<section id="reels" class="page"><div class="card"><h2>🎬 Reels</h2><p class="muted">वीडियो पोस्ट को यहाँ Reels के रूप में दिखाया जाएगा।</p></div><div id="reelFeed"></div></section>
+<section id="friends" class="page"><div class="card"><h2>👥 People & Follow</h2><input id="peopleSearch" placeholder="लोगों को खोजें"><div id="people"></div></div></section>
+<section id="messages" class="page"><div class="card"><h2>💬 Messages</h2><p class="muted">सुरक्षित ऑनलाइन चैट अगले चरण में जोड़ी जाएगी।</p></div></section>
+<section id="notifications" class="page"><div class="card"><h2>🔔 Notifications</h2><p class="muted">नोटिफिकेशन सिस्टम अगले चरण में जोड़ा जाएगा।</p></div></section>
+<section id="profile" class="page"><div class="card"><h2>👤 My Profile</h2><div class="row"><div class="avatar" id="profileAvatar">D</div><div><b id="profileName"></b><div class="muted" id="profileEmail"></div></div></div><input id="editName" placeholder="अपना नाम"><textarea id="editBio" placeholder="अपने बारे में लिखें"></textarea><button id="saveProfile">Profile Save करें</button><h3>मेरी पोस्ट</h3><div id="myPosts"></div></div></section>
+<section id="search" class="page"><div class="card"><h2>🔎 Search</h2><input id="feedSearch" placeholder="पोस्ट में खोजें"><div id="searchResults"></div></div></section>
+<section id="settings" class="page"><div class="card"><h2>🎨 Theme चुनें</h2><span class="theme" style="background:#087f5b" data-color="#087f5b">Green</span><span class="theme" style="background:#1877f2" data-color="#1877f2">Blue</span><span class="theme" style="background:#7048e8" data-color="#7048e8">Purple</span><span class="theme" style="background:#e8590c" data-color="#e8590c">Orange</span><button class="alt" id="darkBtn">Light / Dark Mode</button></div><div class="card"><h3>Account</h3><button id="logoutBtn2">Logout</button></div></section>
+</main></div></div>
+<nav class="bottom"><button data-go="home">🏠<br>Home</button><button data-go="reels">🎬<br>Reels</button><button data-go="friends">👥<br>People</button><button data-go="messages">💬<br>Chat</button><button data-go="profile">👤<br>Profile</button></nav>
+<div id="toast" class="status hidden" style="position:fixed;bottom:65px;left:10%;right:10%;z-index:50;text-align:center"></div>
 
-  <main>
-   <section id="home" class="page active">
-    <div class="card">
-     <div class="row between"><h2>Stories</h2><span class="muted">24 घंटे</span></div>
-     <div class="stories" id="storyList"></div>
-     <input type="file" id="storyFile" accept="image/*,video/*">
-     <button onclick="addStory()">＋ Add Story</button>
-    </div>
-    <div class="card">
-     <div class="row">
-      <div class="avatar" id="composerAvatar">D</div>
-      <input id="postText" placeholder="आपके मन में क्या चल रहा है?">
-     </div>
-     <input type="file" id="postFile" accept="image/*,video/*">
-     <button onclick="createPost()">पोस्ट शेयर करें</button>
-    </div>
-    <div id="feed"></div>
-   </section>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut, updateProfile } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, collection, doc, setDoc, addDoc, getDoc, getDocs, query, orderBy, limit, onSnapshot, serverTimestamp, where, deleteDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js";
 
-   <section id="reels" class="page">
-    <div class="card"><h2>🎬 Reels</h2><p class="muted">अपनी शॉर्ट वीडियो पोस्ट करें।</p>
-     <input id="reelCaption" placeholder="Reel का कैप्शन">
-     <input type="file" id="reelFile" accept="video/*">
-     <button onclick="addReel()">Reel शेयर करें</button>
-    </div>
-    <div id="reelList"></div>
-   </section>
-
-   <section id="friends" class="page">
-    <div class="card"><h2>👥 Friends</h2><input id="friendSearch" placeholder="नाम खोजें" oninput="renderFriends()"><div id="friendList"></div></div>
-   </section>
-
-   <section id="messages" class="page">
-    <div class="card"><h2>💬 Messages</h2>
-     <p class="muted">यह अभी डेमो चैट है। संदेश इसी डिवाइस पर सेव होंगे।</p>
-     <div id="chatBox" style="min-height:180px"></div>
-     <input id="chatInput" placeholder="अपना संदेश लिखें">
-     <button onclick="sendMessage()">Send ➤</button>
-    </div>
-   </section>
-
-   <section id="notifications" class="page">
-    <div class="card"><h2>🔔 Notifications</h2><div id="noticeList"></div></div>
-   </section>
-
-   <section id="profile" class="page">
-    <div class="card">
-     <div class="profile-cover"></div>
-     <div class="profile-head">
-      <div class="avatar" id="profileAvatar">D</div>
-      <h2 id="profileName">User</h2>
-      <p class="muted" id="profileBio">Desi Social पर आपका स्वागत है!</p>
-     </div>
-     <input id="editName" placeholder="अपना नाम">
-     <textarea id="editBio" placeholder="अपने बारे में लिखें"></textarea>
-     <input id="profilePhoto" type="file" accept="image/*">
-     <button onclick="saveProfile()">Profile अपडेट करें</button>
-    </div>
-   </section>
-
-   <section id="search" class="page">
-    <div class="card"><h2>🔍 Search & Explore</h2>
-     <input id="searchInput" placeholder="पोस्ट में खोजें..." oninput="searchPosts()">
-     <div id="searchResults"></div>
-    </div>
-   </section>
-
-   <section id="settings" class="page">
-    <div class="card"><h2>🎨 अपनी Theme चुनें</h2>
-     <div class="theme-grid">
-      <div class="theme-option" style="background:#087f5b" onclick="setTheme('#087f5b')">Desi Green</div>
-      <div class="theme-option" style="background:#1877f2" onclick="setTheme('#1877f2')">Ocean Blue</div>
-      <div class="theme-option" style="background:#7048e8" onclick="setTheme('#7048e8')">Royal Purple</div>
-      <div class="theme-option" style="background:#e8590c" onclick="setTheme('#e8590c')">Sunset Orange</div>
-      <div class="theme-option" style="background:#d63384" onclick="setTheme('#d63384')">Pink</div>
-      <div class="theme-option" style="background:#343a40" onclick="setTheme('#343a40')">Dark Grey</div>
-     </div>
-    </div>
-    <div class="card"><h2>🌙 Display Mode</h2>
-     <button onclick="toggleDark()">Light / Dark Mode बदलें</button>
-    </div>
-    <div class="card"><h2>⚙️ Account</h2>
-     <button class="secondary" onclick="exportData()">अपना डेमो डेटा डाउनलोड करें</button>
-     <button onclick="logout()">Logout</button>
-    </div>
-    <div class="card"><h2>ℹ️ About</h2><p>Desi Social – Connect with everyone.</p><p class="muted">Version 4.0 Demo</p></div>
-   </section>
-  </main>
- </div>
-</div>
-
-<nav class="bottom">
- <button class="active" onclick="showPage('home')">🏠<br>Home</button>
- <button onclick="showPage('reels')">🎬<br>Reels</button>
- <button onclick="showPage('friends')">👥<br>Friends</button>
- <button onclick="showPage('messages')">💬<br>Chat</button>
- <button onclick="showPage('profile')">👤<br>Profile</button>
-</nav>
-<div id="toast"></div>
-
-<script>
-const $=id=>document.getElementById(id);
-const get=(key,def)=>{try{return JSON.parse(localStorage.getItem(key))??def}catch(e){return def}};
-const put=(key,value)=>localStorage.setItem(key,JSON.stringify(value));
-let accounts=get('dsAccounts',[]);
-let session=get('dsSession',null);
-let current=null;
-let posts=get('dsPosts',[]);
-let stories=get('dsStories',[]).filter(s=>Date.now()-s.time<86400000);
-let reels=get('dsReels',[]);
-let messages=get('dsMessages',[]);
-let notices=get('dsNotices',[]);
-let friends=get('dsFriends',[]);
-let profile=get('dsProfile',{name:'',bio:'',photo:''});
-
-function toast(msg){$('toast').textContent=msg;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2300)}
-function toggleAuth(reg){$('loginBox').classList.toggle('hidden',reg);$('registerBox').classList.toggle('hidden',!reg)}
-function register(){
- let name=$('regName').value.trim(),email=$('regEmail').value.trim().toLowerCase(),mobile=$('regMobile').value.trim(),pass=$('regPass').value,confirm=$('regConfirm').value;
- if(!name||!email||!mobile||!pass)return toast('सभी जानकारी भरें');
- if(pass!==confirm)return toast('दोनों Password अलग हैं');
- if(accounts.some(a=>a.email===email||a.mobile===mobile))return toast('यह Email या Mobile पहले से मौजूद है');
- let user={name,email,mobile,password:pass};
- accounts.push(user);put('dsAccounts',accounts);
- session=email;put('dsSession',session);current=user;
- profile={name,bio:'Desi Social पर आपका स्वागत है!',photo:''};put('dsProfile',profile);
- startApp();toast('अकाउंट बन गया!');
-}
-function login(){
- let id=$('loginId').value.trim().toLowerCase(),pass=$('loginPass').value;
- let user=accounts.find(a=>(a.email===id||a.mobile===id)&&a.password===pass);
- if(!user)return toast('Email/Mobile या Password गलत है');
- current=user;session=user.email;put('dsSession',session);startApp();
-}
-function startApp(){
- $('auth').style.display='none';$('app').style.display='block';
- profile=get('dsProfile',{name:current.name,bio:'',photo:''});
- if(!profile.name)profile.name=current.name;
- $('composerAvatar').textContent=profile.name[0]||'D';
- $('profileName').textContent=profile.name;
- $('profileBio').textContent=profile.bio||'Desi Social पर आपका स्वागत है!';
- $('editName').value=profile.name;$('editBio').value=profile.bio||'';
- if(profile.photo){$('profileAvatar').innerHTML='<img src="'+profile.photo+'" style="width:100%;height:100%;border-radius:50%;object-fit:cover">';}
- else $('profileAvatar').textContent=profile.name[0]||'D';
- renderAll();
-}
-function logout(){localStorage.removeItem('dsSession');session=null;current=null;$('app').style.display='none';$('auth').style.display='block';toast('Logout हो गया')}
-function showPage(id){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- $(id).classList.add('active');
- document.querySelectorAll('.navitem').forEach(n=>n.classList.remove('active'));
- document.querySelectorAll('.bottom button').forEach(n=>n.classList.remove('active'));
- renderAll();
-}
-function readFile(file,cb){
- if(!file)return cb('');
- if(file.size>4*1024*1024)return toast('डेमो में 4MB से छोटी फाइल चुनें');
- let reader=new FileReader();reader.onload=()=>cb(reader.result);reader.readAsDataURL(file);
-}
-function createPost(){
- let text=$('postText').value.trim(),file=$('postFile').files[0];
- if(!text&&!file)return toast('पोस्ट में कुछ लिखें या फोटो चुनें');
- readFile(file,data=>{
-  posts.unshift({id:Date.now(),name:profile.name||current.name,text,media:data,type:file?.type||'',likes:0,comments:[],time:Date.now()});
-  put('dsPosts',posts);$('postText').value='';$('postFile').value='';renderFeed();toast('पोस्ट शेयर हो गई!');
- });
-}
-function addStory(){
- let file=$('storyFile').files[0];if(!file)return toast('पहले फोटो या वीडियो चुनें');
- readFile(file,data=>{
-  stories.unshift({id:Date.now(),name:profile.name,media:data,type:file.type,time:Date.now()});
-  put('dsStories',stories);$('storyFile').value='';renderStories();toast('आपकी Story शेयर हो गई!');
- });
-}
-function renderStories(){
- $('storyList').innerHTML=stories.map(s=>`<div class="story" onclick="viewStory(${s.id})"><img src="${s.type.startsWith('video')?'':s.media}" ${s.type.startsWith('video')?'style="background:#222"':''}><span>${escapeHtml(s.name)}</span></div>`).join('')||'<span class="muted">अभी कोई Story नहीं है</span>';
-}
-function viewStory(id){
- let s=stories.find(x=>x.id===id);if(!s)return;
- let w=window.open();if(!w)return toast('Story खोलने की अनुमति दें');
- w.document.write(s.type.startsWith('video')?`<video src="${s.media}" controls autoplay style="max-width:100%"></video>`:`<img src="${s.media}" style="max-width:100%">`);
-}
-function renderFeed(){
- $('feed').innerHTML=posts.map(p=>`
- <article class="card">
-  <div class="row"><div class="avatar">${escapeHtml((p.name||'D')[0])}</div><div><b>${escapeHtml(p.name)}</b><div class="muted">${new Date(p.time).toLocaleString()}</div></div></div>
-  <p>${escapeHtml(p.text||'')}</p>
-  ${p.media?(p.type.startsWith('video')?`<video class="post-media" src="${p.media}" controls></video>`:`<img class="post-media" src="${p.media}">`):''}
-  <div class="muted">${p.likes||0} Likes · ${(p.comments||[]).length} Comments</div>
-  <div class="actions"><button onclick="likePost(${p.id})">👍 Like</button><button onclick="commentPost(${p.id})">💬 Comment</button><button onclick="sharePost(${p.id})">↗ Share</button></div>
-  ${(p.comments||[]).map(c=>`<div class="comment"><b>${escapeHtml(c.name)}:</b> ${escapeHtml(c.text)}</div>`).join('')}
- </article>`).join('')||'<div class="card">अभी कोई पोस्ट नहीं है। अपनी पहली पोस्ट शेयर करें!</div>';
-}
-function likePost(id){let p=posts.find(x=>x.id===id);if(p){p.likes=(p.likes||0)+1;put('dsPosts',posts);renderFeed()}}
-function commentPost(id){let t=prompt('अपना Comment लिखें');if(!t)return;let p=posts.find(x=>x.id===id);p.comments=p.comments||[];p.comments.push({name:profile.name,text:t});put('dsPosts',posts);renderFeed()}
-function sharePost(id){let p=posts.find(x=>x.id===id);if(navigator.share)navigator.share({title:'Desi Social',text:p.text||'Desi Social पोस्ट'}).catch(()=>{});else{navigator.clipboard?.writeText((p.text||'Desi Social पोस्ट'));toast('पोस्ट का टेक्स्ट कॉपी करने की कोशिश हुई')}}
-function addReel(){
- let file=$('reelFile').files[0];if(!file||!file.type.startsWith('video/'))return toast('वीडियो चुनें');
- readFile(file,data=>{reels.unshift({id:Date.now(),name:profile.name,text:$('reelCaption').value,media:data,time:Date.now()});put('dsReels',reels);$('reelFile').value='';$('reelCaption').value='';renderReels();toast('Reel शेयर हो गई!')});
-}
-function renderReels(){
- $('reelList').innerHTML=reels.map(r=>`<div class="card"><b>${escapeHtml(r.name)}</b><p>${escapeHtml(r.text)}</p><video class="post-media" src="${r.media}" controls></video></div>`).join('')||'<div class="card">अभी कोई Reel नहीं है।</div>';
-}
-function renderFriends(){
- let q=($('friendSearch')?.value||'').toLowerCase();
- let people=accounts.filter(a=>a.email!==current?.email&&a.name.toLowerCase().includes(q));
- $('friendList').innerHTML=people.map(a=>`<div class="friend"><div class="row"><div class="avatar">${escapeHtml(a.name[0])}</div><b>${escapeHtml(a.name)}</b></div><button onclick="addFriend('${encodeURIComponent(a.email)}')">${friends.includes(a.email)?'Added':'Add Friend'}</button></div>`).join('')||'<p class="muted">अभी कोई अन्य डेमो यूज़र नहीं मिला।</p>';
-}
-function addFriend(email){email=decodeURIComponent(email);if(!friends.includes(email)){friends.push(email);put('dsFriends',friends);toast('Friend list में जोड़ा गया')}renderFriends()}
-function sendMessage(){
- let t=$('chatInput').value.trim();if(!t)return;
- messages.push({text:t,mine:true,time:Date.now()});put('dsMessages',messages);$('chatInput').value='';renderChat();
-}
-function renderChat(){
- $('chatBox').innerHTML=messages.map(m=>`<div class="message ${m.mine?'mine':''}">${escapeHtml(m.text)}</div>`).join('')||'<p class="muted">अभी कोई संदेश नहीं है।</p>';
-}
-function renderNotices(){
- $('noticeList').innerHTML=notices.map(n=>`<div class="comment">${escapeHtml(n)}</div>`).join('')||'<p class="muted">अभी कोई Notification नहीं है।</p>';
-}
-function saveProfile(){
- profile.name=$('editName').value.trim()||current.name;profile.bio=$('editBio').value.trim();
- let file=$('profilePhoto').files[0];
- readFile(file,data=>{if(data)profile.photo=data;put('dsProfile',profile);$('profilePhoto').value='';startApp();toast('Profile अपडेट हो गई!')});
-}
-function searchPosts(){
- let q=$('searchInput').value.toLowerCase();
- let found=posts.filter(p=>(p.text||'').toLowerCase().includes(q)||(p.name||'').toLowerCase().includes(q));
- $('searchResults').innerHTML=found.map(p=>`<div class="comment"><b>${escapeHtml(p.name)}</b><p>${escapeHtml(p.text)}</p></div>`).join('')||'<p class="muted">कोई पोस्ट नहीं मिली।</p>';
-}
-function setTheme(color){document.documentElement.style.setProperty('--primary',color);localStorage.setItem('dsTheme',color);toast('Theme बदल गई!')}
-function toggleDark(){document.body.classList.toggle('dark');localStorage.setItem('dsDark',document.body.classList.contains('dark')?'1':'0')}
-function exportData(){
- let data={posts,stories,reels,messages,profile,friends};
- let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
- let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='desi-social-data.json';a.click();URL.revokeObjectURL(a.href);
-}
-function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function renderAll(){renderStories();renderFeed();renderReels();renderFriends();renderChat();renderNotices()}
-let savedTheme=localStorage.getItem('dsTheme');if(savedTheme)setTheme(savedTheme);
-if(localStorage.getItem('dsDark')==='1')document.body.classList.add('dark');
-if(session){current=accounts.find(a=>a.email===session)||null;if(current)startApp();else localStorage.removeItem('dsSession')}
+const firebaseConfig = {
+ apiKey:"AIzaSyDcngtzYjrTMOq4RQUVdhx3r4gZCdUw0o",
+ authDomain:"desi-social-2ce8c.firebaseapp.com",
+ projectId:"desi-social-2ce8c",
+ storageBucket:"desi-social-2ce8c.firebasestorage.app",
+ messagingSenderId:"142578477989",
+ appId:"1:142578477989:web:fcd7d64a41b4261bd2d64c",
+ measurementId:"G-8GK4PJ7L00"
+};
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),storage=getStorage(app);
+const $=id=>document.getElementById(id);let user=null,stopFeed=null,allPosts=[];
+function say(t){$('toast').textContent=t;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),3000)}
+function err(e){console.error(e);say(e?.message||'कुछ गड़बड़ हुई।')}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('showRegister').onclick=e=>{e.preventDefault();$('loginBox').classList.add('hidden');$('registerBox').classList.remove('hidden')};
+$('showLogin').onclick=e=>{e.preventDefault();$('registerBox').classList.add('hidden');$('loginBox').classList.remove('hidden')};
+$('registerBtn').onclick=async()=>{try{let name=$('regName').value.trim(),email=$('regEmail').value.trim(),pass=$('regPass').value;if(!name||!email||pass.length<6)return say('नाम, Email और कम से कम 6 अक्षर का Password भरें');let c=await createUserWithEmailAndPassword(auth,email,pass);await updateProfile(c.user,{displayName:name});await setDoc(doc(db,'users',c.user.uid),{uid:c.user.uid,name,bio:'',createdAt:serverTimestamp()});say('अकाउंट बन गया!')}catch(e){err(e)}};
+$('loginBtn').onclick=async()=>{try{await signInWithEmailAndPassword(auth,$('email').value.trim(),$('password').value)}catch(e){err(e)}};
+$('logoutBtn').onclick=$('logoutBtn2').onclick=()=>signOut(auth);
+onAuthStateChanged(auth,async u=>{user=u;if(u){$('auth').classList.add('hidden');$('app').classList.remove('hidden');await loadProfile();listenPosts();loadPeople()}else{$('app').classList.add('hidden');$('auth').classList.remove('hidden');if(stopFeed)stopFeed()}});
+async function loadProfile(){let s=await getDoc(doc(db,'users',user.uid));let d=s.exists()?s.data():{name:user.displayName||'User',email:user.email,bio:''};$('welcomeName').textContent='नमस्ते, '+d.name;$('myAvatar').textContent=(d.name||'D')[0].toUpperCase();$('profileAvatar').textContent=(d.name||'D')[0].toUpperCase();$('profileName').textContent=d.name;$('profileEmail').textContent=user.email;$('editName').value=d.name||'';$('editBio').value=d.bio||''}
+$('saveProfile').onclick=async()=>{try{await setDoc(doc(db,'users',user.uid),{uid:user.uid,name:$('editName').value.trim(),bio:$('editBio').value.trim()},{merge:true});await updateProfile(user,{displayName:$('editName').value.trim()});await loadProfile();say('Profile सेव हो गई')}catch(e){err(e)}};
+function listenPosts(){if(stopFeed)stopFeed();let q=query(collection(db,'posts'),orderBy('createdAt','desc'),limit(50));stopFeed=onSnapshot(q,s=>{allPosts=s.docs.map(x=>({id:x.id,...x.data()}));renderPosts();},err)}
+function renderPosts(){let html=allPosts.map(p=>postHTML(p)).join('')||'<div class="card">अभी कोई पोस्ट नहीं है। पहली पोस्ट आप करें!</div>';$('feed').innerHTML=html;$('reelFeed').innerHTML=allPosts.filter(p=>p.mediaType?.startsWith('video')).map(p=>postHTML(p)).join('')||'<div class="card">अभी कोई Reel नहीं है।</div>';$('myPosts').innerHTML=allPosts.filter(p=>p.uid===user.uid).map(p=>postHTML(p)).join('')||'<p class="muted">आपकी पोस्ट यहाँ दिखेंगी।</p>';bindPostButtons()}
+function postHTML(p){let when=p.createdAt?.toDate?p.createdAt.toDate().toLocaleString():'अभी';let media=p.mediaUrl?(p.mediaType?.startsWith('video')?`<video class="media" controls playsinline src="${p.mediaUrl}"></video>`:`<img class="media" src="${p.mediaUrl}" alt="Post image">`):'';return `<article class="card"><div class="post-head"><div class="avatar">${esc((p.name||'D')[0])}</div><div><b>${esc(p.name||'Desi Social User')}</b><div class="muted">${when}</div></div></div><p>${esc(p.text||'')}</p>${media}<div class="actions"><button data-like="${p.id}">👍 Like</button><button data-comment="${p.id}">💬 Comment</button><button data-share="${p.id}">↗ Share</button></div><div id="comments-${p.id}"></div></article>`}
+function bindPostButtons(){document.querySelectorAll('[data-like]').forEach(b=>b.onclick=()=>like(b.dataset.like));document.querySelectorAll('[data-comment]').forEach(b=>b.onclick=()=>comment(b.dataset.comment));document.querySelectorAll('[data-share]').forEach(b=>b.onclick=()=>share(b.dataset.share))}
+async function like(id){try{let r=doc(db,'posts',id,'likes',user.uid),s=await getDoc(r);if(s.exists())await deleteDoc(r);else await setDoc(r,{uid:user.uid,createdAt:serverTimestamp()});say(s.exists()?'Like हटाया':'Liked')}catch(e){err(e)}}
+async function comment(id){let text=prompt('अपना Comment लिखें');if(!text?.trim())return;try{await addDoc(collection(db,'posts',id,'comments'),{uid:user.uid,name:user.displayName||user.email,text:text.trim(),createdAt:serverTimestamp()});say('Comment जोड़ दिया')}catch(e){err(e)}}
+async function share(id){let p=allPosts.find(x=>x.id===id);try{if(navigator.share)await navigator.share({title:'Desi Social',text:p?.text||'Desi Social पोस्ट',url:location.href});else{await navigator.clipboard.writeText(location.href);say('लिंक कॉपी हुआ')}}catch(e){}}
+$('publishBtn').onclick=async()=>{let text=$('postText').value.trim(),file=$('postFile').files[0];if(!text&&!file)return say('कुछ लिखें या फोटो/वीडियो चुनें');$('publishBtn').disabled=true;$('uploadStatus').textContent='पोस्ट तैयार हो रही है...';try{let mediaUrl='',mediaType='';if(file){if(file.size>50*1024*1024)throw Error('फाइल 50MB से छोटी रखें');mediaType=file.type;let path=`uploads/${user.uid}/${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g,'_')}`;let task=ref(storage,path);await uploadBytes(task,file);mediaUrl=await getDownloadURL(task)}await addDoc(collection(db,'posts'),{uid:user.uid,name:user.displayName||user.email,text,mediaUrl,mediaType,createdAt:serverTimestamp()});$('postText').value='';$('postFile').value='';$('uploadStatus').textContent='';say('पोस्ट शेयर हो गई!')}catch(e){$('uploadStatus').textContent='';err(e)}finally{$('publishBtn').disabled=false}};
+async function loadPeople(){try{let s=await getDocs(query(collection(db,'users'),limit(50)));let people=s.docs.map(x=>x.data()).filter(x=>x.uid!==user.uid);$('people').innerHTML=people.map(p=>`<div class="row between status"><div><b>${esc(p.name||'User')}</b><div class="muted">${esc(p.bio||'Desi Social')}</div></div><button data-follow="${p.uid}">Follow</button></div>`).join('')||'<p class="muted">अभी दूसरे यूज़र नहीं हैं।</p>';document.querySelectorAll('[data-follow]').forEach(b=>b.onclick=async()=>{try{await setDoc(doc(db,'follows',user.uid,'following',b.dataset.follow),{uid:b.dataset.follow,createdAt:serverTimestamp()});b.textContent='Following';b.disabled=true}catch(e){err(e)}})}catch(e){err(e)}}
+$('peopleSearch').oninput=()=>{let q=$('peopleSearch').value.toLowerCase();document.querySelectorAll('#people .status').forEach(el=>el.style.display=el.textContent.toLowerCase().includes(q)?'flex':'none')};
+$('feedSearch').oninput=()=>{let q=$('feedSearch').value.toLowerCase();$('searchResults').innerHTML=allPosts.filter(p=>(p.text||'').toLowerCase().includes(q)||(p.name||'').toLowerCase().includes(q)).map(postHTML).join('')||'<p class="muted">कोई पोस्ट नहीं मिली।</p>';bindPostButtons()};
+function go(id){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x.dataset.page===id))}
+document.querySelectorAll('.nav[data-page]').forEach(b=>b.onclick=()=>go(b.dataset.page));document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+document.querySelectorAll('[data-color]').forEach(b=>b.onclick=()=>{document.documentElement.style.setProperty('--p',b.dataset.color);localStorage.setItem('dsColor',b.dataset.color)});
+$('darkBtn').onclick=()=>{document.body.classList.toggle('dark');localStorage.setItem('dsDark',document.body.classList.contains('dark')?'1':'0')};
+let c=localStorage.getItem('dsColor');if(c)document.documentElement.style.setProperty('--p',c);if(localStorage.getItem('dsDark')==='1')document.body.classList.add('dark');
 </script>
 </body>
 </html>
