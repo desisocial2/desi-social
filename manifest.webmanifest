@@ -1,1 +1,24 @@
-{"name":"Desi Social","short_name":"Desi Social","start_url":"./","display":"standalone","background_color":"#f3f6f5","theme_color":"#087f5b","description":"A community social network"}
+{
+  "id": "/desi-social/",
+  "name": "Desi Social",
+  "short_name": "Desi Social",
+  "description": "Desi Social - Connect with everyone",
+  "start_url": "/desi-social/",
+  "scope": "/desi-social/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f0f2f5",
+  "theme_color": "#087f5b",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
