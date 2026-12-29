@@ -1,84 +1,108 @@
+
 <!DOCTYPE html>
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#087f5b">
-<meta name="description" content="Desi Social - Connect with everyone">
-<link rel="manifest" href="/desi-social/manifest.webmanifest">
 <title>Desi Social</title>
 <style>
-:root{--p:#087f5b;--bg:#f0f2f5;--card:#fff;--txt:#202124;--muted:#687078;--line:#e4e7eb}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px Arial,sans-serif}
-body.dark{--bg:#101820;--card:#1b2733;--txt:#f3f5f7;--muted:#aab4bf;--line:#34414e}
-header{height:60px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:0 max(12px,calc((100% - 1100px)/2))}
-.logo{font-size:23px;font-weight:bold;color:var(--p)}button{border:0;border-radius:9px;background:var(--p);color:#fff;padding:10px 13px;font-weight:bold;cursor:pointer}
-button.alt{background:var(--bg);color:var(--txt);border:1px solid var(--line)}button:disabled{opacity:.5}
-input,textarea,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--txt);font:inherit;margin:5px 0}textarea{min-height:75px;resize:vertical}
-.wrap{max-width:1100px;margin:auto;padding:14px 10px 85px}.auth{max-width:420px;margin:45px auto;background:var(--card);padding:22px;border-radius:14px}
-.auth h1{text-align:center;color:var(--p)}.muted{color:var(--muted);font-size:13px}.layout{display:grid;grid-template-columns:210px minmax(0,680px);gap:15px;justify-content:center}
-.side,.card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:14px;margin-bottom:12px}
-.side{height:max-content;position:sticky;top:72px}.nav{display:block;width:100%;text-align:left;margin:3px 0;background:transparent;color:var(--txt)}.nav.active,.nav:hover{background:var(--bg);color:var(--p)}
-.page{display:none}.page.active{display:block}.row{display:flex;align-items:center;gap:10px}.between{justify-content:space-between}
-.avatar{width:42px;height:42px;border-radius:50%;background:var(--bg);display:grid;place-items:center;color:var(--p);font-weight:bold;overflow:hidden;flex-shrink:0}.avatar img{width:100%;height:100%;object-fit:cover}
-.stories{display:flex;gap:12px;overflow:auto;padding:8px 0}.story{min-width:75px;text-align:center;font-size:12px}.story img{width:64px;height:64px;object-fit:cover;border-radius:50%;border:3px solid var(--p)}
-.media{width:100%;max-height:480px;object-fit:contain;background:#111;border-radius:10px;margin-top:9px}.actions{display:flex;gap:5px;border-top:1px solid var(--line);margin-top:10px;padding-top:8px}.actions button{flex:1;background:transparent;color:var(--muted)}
-.comment{background:var(--bg);padding:9px;border-radius:9px;margin:7px 0}.theme{display:inline-block;padding:15px 18px;border-radius:9px;color:white;font-weight:bold;margin:4px;cursor:pointer}
-.bottom{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);z-index:20;justify-content:space-around;padding:5px}.bottom button{background:transparent;color:var(--muted);font-size:11px;padding:7px 3px;flex:1}
-.hidden{display:none!important}.status{padding:10px;border-radius:9px;background:var(--bg);margin:8px 0}.post-head{display:flex;align-items:center;gap:9px}.post-head .muted{margin-top:3px}
-@media(max-width:700px){.layout{display:block}.side{display:none}.bottom{display:flex}.wrap{padding:8px 7px 85px}}
+*{box-sizing:border-box}
+body{margin:0;background:#f0f2f5;color:#222;font-family:Arial,sans-serif}
+header{background:#087f5b;color:white;padding:14px;position:sticky;top:0;z-index:5}
+header h2{margin:0}
+nav{display:flex;gap:8px;overflow:auto;padding:10px;background:white}
+button{border:0;border-radius:8px;padding:10px 14px;background:#087f5b;color:white;cursor:pointer}
+input,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:8px;font-size:15px}
+main{max-width:650px;margin:auto;padding:12px}
+.card{background:white;border-radius:12px;padding:15px;margin:12px 0;box-shadow:0 1px 5px #ddd}
+.small{font-size:13px;color:#666}
+.hidden{display:none}
+.post{white-space:pre-wrap;overflow-wrap:anywhere}
+.dark{background:#171717;color:#eee}
+.dark .card,.dark nav{background:#292929;color:#eee}
+.dark input,.dark textarea{background:#333;color:white}
 </style>
 </head>
 <body>
-<header><div class="logo">🌐 Desi Social</div><div class="row"><button class="alt" onclick="go('search')">🔍</button><button class="alt" onclick="go('profile')">👤</button></div></header>
+<header>
+<h2>🌿 Desi Social</h2>
+<div class="small" style="color:white">अपनों से जुड़ें, अपनी दुनिया बनाएँ</div>
+</header>
 
-<section id="auth" class="auth">
-<h1>🌐 Desi Social</h1><p class="muted" style="text-align:center">अपनी कम्युनिटी से जुड़ें</p>
-<div id="loginBox"><h3>Login</h3><input id="email" type="email" placeholder="Email"><input id="password" type="password" placeholder="Password"><button style="width:100%" id="loginBtn">Login</button><p>नया अकाउंट? <a href="#" id="showRegister">Register करें</a></p></div>
-<div id="registerBox" class="hidden"><h3>नया अकाउंट</h3><input id="regName" placeholder="पूरा नाम"><input id="regEmail" type="email" placeholder="Email"><input id="regPass" type="password" placeholder="Password (कम से कम 6 अक्षर)"><button style="width:100%" id="registerBtn">Register</button><p>पहले से अकाउंट है? <a href="#" id="showLogin">Login करें</a></p></div>
-<p class="muted">आपका अकाउंट Firebase Authentication से सुरक्षित रूप से मैनेज होगा।</p><div id="authMsg" class="muted"></div>
-</section>
+<nav>
+<button onclick="show('home')">🏠 Home</button>
+<button onclick="show('create')">➕ Post</button>
+<button onclick="show('profile')">👤 Profile</button>
+<button onclick="show('people')">👥 People</button>
+<button onclick="toggleTheme()">🌙 Theme</button>
+<button onclick="logout()">Logout</button>
+</nav>
 
-<div id="app" class="wrap hidden">
-<div class="layout">
-<aside class="side">
-<button class="nav active" data-page="home">🏠 Home Feed</button>
-<button class="nav" data-page="reels">🎬 Reels</button>
-<button class="nav" data-page="friends">👥 People / Follow</button>
-<button class="nav" data-page="messages">💬 Messages</button>
-<button class="nav" data-page="notifications">🔔 Notifications</button>
-<button class="nav" data-page="profile">👤 Profile</button>
-<button class="nav" data-page="search">🔎 Search</button>
-<button class="nav" data-page="settings">⚙️ Settings</button>
-<button class="nav" id="logoutBtn">🚪 Logout</button>
-</aside>
 <main>
-<section id="home" class="page active">
-<div class="card"><div class="row between"><b>Stories</b><span class="muted">Demo UI</span></div><div id="stories" class="stories"><span class="muted">Stories फीचर अगले चरण में जोड़ा जाएगा।</span></div></div>
-<div class="card"><div class="row"><div class="avatar" id="myAvatar">D</div><b id="welcomeName">नमस्ते!</b></div>
-<textarea id="postText" placeholder="आपके मन में क्या चल रहा है?"></textarea>
-<label class="muted">फोटो / वीडियो (Firebase Storage चालू होने पर)</label><input id="postFile" type="file" accept="image/*,video/*">
-<button id="publishBtn">पोस्ट शेयर करें</button><div id="uploadStatus" class="muted"></div></div>
-<div id="feed"></div>
+<section id="auth" class="card">
+<h3>Welcome to Desi Social</h3>
+<div id="loginBox">
+<h3>Login</h3>
+<input id="loginEmail" type="email" placeholder="Email">
+<input id="loginPass" type="password" placeholder="Password">
+<button onclick="login()">Login</button>
+<p>नया अकाउंट बनाना है? <a href="#" onclick="registerBox();return false">Register करें</a></p>
+</div>
+<div id="registerBox" class="hidden">
+<h3>Create Account</h3>
+<input id="regName" placeholder="आपका नाम">
+<input id="regEmail" type="email" placeholder="Email">
+<input id="regPass" type="password" placeholder="Password (कम से कम 6 अक्षर)">
+<button onclick="register()">Register</button>
+<p><a href="#" onclick="loginBox();return false">Login पर वापस जाएँ</a></p>
+</div>
+<p id="authMsg"></p>
 </section>
-<section id="reels" class="page"><div class="card"><h2>🎬 Reels</h2><p class="muted">वीडियो पोस्ट को यहाँ Reels के रूप में दिखाया जाएगा।</p></div><div id="reelFeed"></div></section>
-<section id="friends" class="page"><div class="card"><h2>👥 People & Follow</h2><input id="peopleSearch" placeholder="लोगों को खोजें"><div id="people"></div></div></section>
-<section id="messages" class="page"><div class="card"><h2>💬 Messages</h2><p class="muted">सुरक्षित ऑनलाइन चैट अगले चरण में जोड़ी जाएगी।</p></div></section>
-<section id="notifications" class="page"><div class="card"><h2>🔔 Notifications</h2><p class="muted">नोटिफिकेशन सिस्टम अगले चरण में जोड़ा जाएगा।</p></div></section>
-<section id="profile" class="page"><div class="card"><h2>👤 My Profile</h2><div class="row"><div class="avatar" id="profileAvatar">D</div><div><b id="profileName"></b><div class="muted" id="profileEmail"></div></div></div><input id="editName" placeholder="अपना नाम"><textarea id="editBio" placeholder="अपने बारे में लिखें"></textarea><button id="saveProfile">Profile Save करें</button><h3>मेरी पोस्ट</h3><div id="myPosts"></div></div></section>
-<section id="search" class="page"><div class="card"><h2>🔎 Search</h2><input id="feedSearch" placeholder="पोस्ट में खोजें"><div id="searchResults"></div></div></section>
-<section id="settings" class="page"><div class="card"><h2>🎨 Theme चुनें</h2><span class="theme" style="background:#087f5b" data-color="#087f5b">Green</span><span class="theme" style="background:#1877f2" data-color="#1877f2">Blue</span><span class="theme" style="background:#7048e8" data-color="#7048e8">Purple</span><span class="theme" style="background:#e8590c" data-color="#e8590c">Orange</span><button class="alt" id="darkBtn">Light / Dark Mode</button></div><div class="card"><h3>Account</h3><button id="logoutBtn2">Logout</button></div></section>
-</main></div></div>
-<nav class="bottom"><button data-go="home">🏠<br>Home</button><button data-go="reels">🎬<br>Reels</button><button data-go="friends">👥<br>People</button><button data-go="messages">💬<br>Chat</button><button data-go="profile">👤<br>Profile</button></nav>
-<div id="toast" class="status hidden" style="position:fixed;bottom:65px;left:10%;right:10%;z-index:50;text-align:center"></div>
+
+<section id="app" class="hidden">
+<section id="home">
+<h3>🏠 Home Feed</h3>
+<div id="feed">पोस्ट लोड हो रही हैं...</div>
+</section>
+
+<section id="create" class="hidden">
+<div class="card">
+<h3>नई पोस्ट बनाएँ</h3>
+<textarea id="postText" rows="4" placeholder="आपके मन में क्या चल रहा है?"></textarea>
+<button onclick="createPost()">पोस्ट करें</button>
+<p id="postMsg"></p>
+</div>
+</section>
+
+<section id="profile" class="hidden">
+<div class="card">
+<h3>👤 My Profile</h3>
+<div id="myProfile"></div>
+</div>
+</section>
+
+<section id="people" class="hidden">
+<div class="card">
+<h3>👥 Desi Social Members</h3>
+<div id="members">लोड हो रहा है...</div>
+</div>
+</section>
+</section>
+</main>
 
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut, updateProfile } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import { getFirestore, collection, doc, setDoc, addDoc, getDoc, getDocs, query, orderBy, limit, onSnapshot, serverTimestamp, where, deleteDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js";
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {
+ getAuth,onAuthStateChanged,createUserWithEmailAndPassword,
+ signInWithEmailAndPassword,signOut,updateProfile
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {
+ getFirestore,doc,setDoc,getDoc,collection,addDoc,
+ getDocs,query,orderBy,serverTimestamp,onSnapshot
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-const firebaseConfig = {
+const firebaseConfig={
  apiKey:"AIzaSyDcngtzYjrTMOq4RQUVdhx3r4gZCdUw0o",
  authDomain:"desi-social-2ce8c.firebaseapp.com",
  projectId:"desi-social-2ce8c",
@@ -87,35 +111,124 @@ const firebaseConfig = {
  appId:"1:142578477989:web:fcd7d64a41b4261bd2d64c",
  measurementId:"G-8GK4PJ7L00"
 };
-const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),storage=getStorage(app);
-const $=id=>document.getElementById(id);let user=null,stopFeed=null,allPosts=[];
-function say(t){$('toast').textContent=t;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),3000)}
-function err(e){console.error(e);say(e?.message||'कुछ गड़बड़ हुई।')}
-function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-$('showRegister').onclick=e=>{e.preventDefault();$('loginBox').classList.add('hidden');$('registerBox').classList.remove('hidden')};
-$('showLogin').onclick=e=>{e.preventDefault();$('registerBox').classList.add('hidden');$('loginBox').classList.remove('hidden')};
-$('registerBtn').onclick=async()=>{try{let name=$('regName').value.trim(),email=$('regEmail').value.trim(),pass=$('regPass').value;if(!name||!email||pass.length<6)return say('नाम, Email और कम से कम 6 अक्षर का Password भरें');let c=await createUserWithEmailAndPassword(auth,email,pass);await updateProfile(c.user,{displayName:name});await setDoc(doc(db,'users',c.user.uid),{uid:c.user.uid,name,bio:'',createdAt:serverTimestamp()});say('अकाउंट बन गया!')}catch(e){err(e)}};
-$('loginBtn').onclick=async()=>{try{await signInWithEmailAndPassword(auth,$('email').value.trim(),$('password').value)}catch(e){err(e)}};
-$('logoutBtn').onclick=$('logoutBtn2').onclick=()=>signOut(auth);
-onAuthStateChanged(auth,async u=>{user=u;if(u){$('auth').classList.add('hidden');$('app').classList.remove('hidden');await loadProfile();listenPosts();loadPeople()}else{$('app').classList.add('hidden');$('auth').classList.remove('hidden');if(stopFeed)stopFeed()}});
-async function loadProfile(){let s=await getDoc(doc(db,'users',user.uid));let d=s.exists()?s.data():{name:user.displayName||'User',email:user.email,bio:''};$('welcomeName').textContent='नमस्ते, '+d.name;$('myAvatar').textContent=(d.name||'D')[0].toUpperCase();$('profileAvatar').textContent=(d.name||'D')[0].toUpperCase();$('profileName').textContent=d.name;$('profileEmail').textContent=user.email;$('editName').value=d.name||'';$('editBio').value=d.bio||''}
-$('saveProfile').onclick=async()=>{try{await setDoc(doc(db,'users',user.uid),{uid:user.uid,name:$('editName').value.trim(),bio:$('editBio').value.trim()},{merge:true});await updateProfile(user,{displayName:$('editName').value.trim()});await loadProfile();say('Profile सेव हो गई')}catch(e){err(e)}};
-function listenPosts(){if(stopFeed)stopFeed();let q=query(collection(db,'posts'),orderBy('createdAt','desc'),limit(50));stopFeed=onSnapshot(q,s=>{allPosts=s.docs.map(x=>({id:x.id,...x.data()}));renderPosts();},err)}
-function renderPosts(){let html=allPosts.map(p=>postHTML(p)).join('')||'<div class="card">अभी कोई पोस्ट नहीं है। पहली पोस्ट आप करें!</div>';$('feed').innerHTML=html;$('reelFeed').innerHTML=allPosts.filter(p=>p.mediaType?.startsWith('video')).map(p=>postHTML(p)).join('')||'<div class="card">अभी कोई Reel नहीं है।</div>';$('myPosts').innerHTML=allPosts.filter(p=>p.uid===user.uid).map(p=>postHTML(p)).join('')||'<p class="muted">आपकी पोस्ट यहाँ दिखेंगी।</p>';bindPostButtons()}
-function postHTML(p){let when=p.createdAt?.toDate?p.createdAt.toDate().toLocaleString():'अभी';let media=p.mediaUrl?(p.mediaType?.startsWith('video')?`<video class="media" controls playsinline src="${p.mediaUrl}"></video>`:`<img class="media" src="${p.mediaUrl}" alt="Post image">`):'';return `<article class="card"><div class="post-head"><div class="avatar">${esc((p.name||'D')[0])}</div><div><b>${esc(p.name||'Desi Social User')}</b><div class="muted">${when}</div></div></div><p>${esc(p.text||'')}</p>${media}<div class="actions"><button data-like="${p.id}">👍 Like</button><button data-comment="${p.id}">💬 Comment</button><button data-share="${p.id}">↗ Share</button></div><div id="comments-${p.id}"></div></article>`}
-function bindPostButtons(){document.querySelectorAll('[data-like]').forEach(b=>b.onclick=()=>like(b.dataset.like));document.querySelectorAll('[data-comment]').forEach(b=>b.onclick=()=>comment(b.dataset.comment));document.querySelectorAll('[data-share]').forEach(b=>b.onclick=()=>share(b.dataset.share))}
-async function like(id){try{let r=doc(db,'posts',id,'likes',user.uid),s=await getDoc(r);if(s.exists())await deleteDoc(r);else await setDoc(r,{uid:user.uid,createdAt:serverTimestamp()});say(s.exists()?'Like हटाया':'Liked')}catch(e){err(e)}}
-async function comment(id){let text=prompt('अपना Comment लिखें');if(!text?.trim())return;try{await addDoc(collection(db,'posts',id,'comments'),{uid:user.uid,name:user.displayName||user.email,text:text.trim(),createdAt:serverTimestamp()});say('Comment जोड़ दिया')}catch(e){err(e)}}
-async function share(id){let p=allPosts.find(x=>x.id===id);try{if(navigator.share)await navigator.share({title:'Desi Social',text:p?.text||'Desi Social पोस्ट',url:location.href});else{await navigator.clipboard.writeText(location.href);say('लिंक कॉपी हुआ')}}catch(e){}}
-$('publishBtn').onclick=async()=>{let text=$('postText').value.trim(),file=$('postFile').files[0];if(!text&&!file)return say('कुछ लिखें या फोटो/वीडियो चुनें');$('publishBtn').disabled=true;$('uploadStatus').textContent='पोस्ट तैयार हो रही है...';try{let mediaUrl='',mediaType='';if(file){if(file.size>50*1024*1024)throw Error('फाइल 50MB से छोटी रखें');mediaType=file.type;let path=`uploads/${user.uid}/${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g,'_')}`;let task=ref(storage,path);await uploadBytes(task,file);mediaUrl=await getDownloadURL(task)}await addDoc(collection(db,'posts'),{uid:user.uid,name:user.displayName||user.email,text,mediaUrl,mediaType,createdAt:serverTimestamp()});$('postText').value='';$('postFile').value='';$('uploadStatus').textContent='';say('पोस्ट शेयर हो गई!')}catch(e){$('uploadStatus').textContent='';err(e)}finally{$('publishBtn').disabled=false}};
-async function loadPeople(){try{let s=await getDocs(query(collection(db,'users'),limit(50)));let people=s.docs.map(x=>x.data()).filter(x=>x.uid!==user.uid);$('people').innerHTML=people.map(p=>`<div class="row between status"><div><b>${esc(p.name||'User')}</b><div class="muted">${esc(p.bio||'Desi Social')}</div></div><button data-follow="${p.uid}">Follow</button></div>`).join('')||'<p class="muted">अभी दूसरे यूज़र नहीं हैं।</p>';document.querySelectorAll('[data-follow]').forEach(b=>b.onclick=async()=>{try{await setDoc(doc(db,'follows',user.uid,'following',b.dataset.follow),{uid:b.dataset.follow,createdAt:serverTimestamp()});b.textContent='Following';b.disabled=true}catch(e){err(e)}})}catch(e){err(e)}}
-$('peopleSearch').oninput=()=>{let q=$('peopleSearch').value.toLowerCase();document.querySelectorAll('#people .status').forEach(el=>el.style.display=el.textContent.toLowerCase().includes(q)?'flex':'none')};
-$('feedSearch').oninput=()=>{let q=$('feedSearch').value.toLowerCase();$('searchResults').innerHTML=allPosts.filter(p=>(p.text||'').toLowerCase().includes(q)||(p.name||'').toLowerCase().includes(q)).map(postHTML).join('')||'<p class="muted">कोई पोस्ट नहीं मिली।</p>';bindPostButtons()};
-function go(id){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x.dataset.page===id))}
-document.querySelectorAll('.nav[data-page]').forEach(b=>b.onclick=()=>go(b.dataset.page));document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
-document.querySelectorAll('[data-color]').forEach(b=>b.onclick=()=>{document.documentElement.style.setProperty('--p',b.dataset.color);localStorage.setItem('dsColor',b.dataset.color)});
-$('darkBtn').onclick=()=>{document.body.classList.toggle('dark');localStorage.setItem('dsDark',document.body.classList.contains('dark')?'1':'0')};
-let c=localStorage.getItem('dsColor');if(c)document.documentElement.style.setProperty('--p',c);if(localStorage.getItem('dsDark')==='1')document.body.classList.add('dark');
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+
+const $=id=>document.getElementById(id);
+let currentUser=null;
+let unsubscribe=null;
+
+window.show=id=>{
+ ["home","create","profile","people"].forEach(x=>$(x).classList.add("hidden"));
+ $(id).classList.remove("hidden");
+ if(id==="profile") profile();
+ if(id==="people") people();
+ if(id==="home") loadFeed();
+};
+window.toggleTheme=()=>document.body.classList.toggle("dark");
+window.loginBox=()=>{$("loginBox").classList.remove("hidden");$("registerBox").classList.add("hidden")};
+window.registerBox=()=>{$("registerBox").classList.remove("hidden");$("loginBox").classList.add("hidden")};
+
+function message(id,text){$(id).textContent=text}
+
+window.register=async()=>{
+ const name=$("regName").value.trim();
+ const email=$("regEmail").value.trim();
+ const pass=$("regPass").value;
+ if(!name||!email||pass.length<6){message("authMsg","नाम, सही ईमेल और कम से कम 6 अक्षर का पासवर्ड भरें।");return}
+ try{
+  const result=await createUserWithEmailAndPassword(auth,email,pass);
+  await updateProfile(result.user,{displayName:name});
+  await setDoc(doc(db,"users",result.user.uid),{
+   name,email,createdAt:serverTimestamp()
+  });
+  message("authMsg","अकाउंट बन गया!");
+ }catch(e){message("authMsg",e.code+" : "+e.message)}
+};
+
+window.login=async()=>{
+ try{
+  await signInWithEmailAndPassword(auth,$("loginEmail").value.trim(),$("loginPass").value);
+ }catch(e){message("authMsg",e.code+" : "+e.message)}
+};
+
+window.logout=async()=>{await signOut(auth)};
+
+onAuthStateChanged(auth,user=>{
+ currentUser=user;
+ if(user){
+  $("auth").classList.add("hidden");
+  $("app").classList.remove("hidden");
+  profile();
+  loadFeed();
+ }else{
+  $("auth").classList.remove("hidden");
+  $("app").classList.add("hidden");
+  if(unsubscribe){unsubscribe();unsubscribe=null}
+ }
+});
+
+window.createPost=async()=>{
+ const content=$("postText").value.trim();
+ if(!content)return message("postMsg","पहले पोस्ट लिखें।");
+ try{
+  await addDoc(collection(db,"posts"),{
+   text:content,
+   uid:currentUser.uid,
+   name:currentUser.displayName||"User",
+   createdAt:serverTimestamp()
+  });
+  $("postText").value="";
+  message("postMsg","पोस्ट सफलतापूर्वक शेयर हुई!");
+  show("home");
+ }catch(e){message("postMsg",e.message)}
+};
+
+function loadFeed(){
+ if(unsubscribe)unsubscribe();
+ const q=query(collection(db,"posts"),orderBy("createdAt","desc"));
+ unsubscribe=onSnapshot(q,snapshot=>{
+  const feed=$("feed");
+  feed.innerHTML="";
+  if(snapshot.empty){feed.textContent="अभी कोई पोस्ट नहीं है। पहली पोस्ट आप करें!";return}
+  snapshot.forEach(item=>{
+   const p=item.data();
+   const card=document.createElement("div");
+   card.className="card";
+   const name=document.createElement("b");
+   name.textContent=p.name||"User";
+   const content=document.createElement("p");
+   content.className="post";
+   content.textContent=p.text||"";
+   const date=document.createElement("div");
+   date.className="small";
+   date.textContent=p.createdAt?.toDate?.().toLocaleString("hi-IN")||"अभी";
+   card.append(name,content,date);
+   feed.append(card);
+  });
+ },e=>{$("feed").textContent="Feed Error: "+e.message});
+}
+
+async function profile(){
+ if(!currentUser)return;
+ $("myProfile").textContent="नाम: "+(currentUser.displayName||"User")+
+ "\nईमेल: "+currentUser.email;
+}
+
+async function people(){
+ try{
+  const snap=await getDocs(collection(db,"users"));
+  $("members").innerHTML="";
+  snap.forEach(d=>{
+   const u=d.data();
+   const p=document.createElement("p");
+   p.textContent="👤 "+(u.name||"User");
+   $("members").append(p);
+  });
+ }catch(e){$("members").textContent=e.message}
+}
 </script>
 </body>
 </html>
